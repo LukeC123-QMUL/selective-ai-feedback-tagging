@@ -8,7 +8,8 @@
     "build": "tsc --noEmit",
     "test": "vitest run",
     "baseline": "tsx src/cli/baseline.ts",
-    "decider": "tsx src/cli/decider.ts"
+    "decider": "tsx src/cli/decider.ts",
+    "tune": "tsx src/cli/tune.ts"
   },
   "license": "MIT",
   "dependencies": {

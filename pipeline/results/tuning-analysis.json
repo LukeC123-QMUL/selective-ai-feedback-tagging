@@ -1,0 +1,694 @@
+{
+ "set": "tuning",
+ "comments": 100,
+ "novaBothCorrect": 0.75,
+ "selectionRule": "highest coverage with accepted accuracy >= 95% on tuning; ties to lower thresholds",
+ "chosen": {
+  "topic": 0.5,
+  "type": 0.85,
+  "coverage": 0.75,
+  "accepted": 75,
+  "acceptedRight": 72,
+  "acceptedAccuracy": 0.96,
+  "hybridAccuracy": 0.88
+ },
+ "chosenAcceptedInterval95": {
+  "low": 0.8888701283966873,
+  "high": 0.9863039358464245
+ },
+ "chosenAcceptedLowerBound95": 0.9040647475577551,
+ "calibration": {
+  "topic": {
+   "bins": [
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "count": 1,
+     "meanConfidence": 0.4374,
+     "accuracy": 0
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "count": 1,
+     "meanConfidence": 0.5897,
+     "accuracy": 1
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "count": 4,
+     "meanConfidence": 0.6652,
+     "accuracy": 0.75
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "count": 2,
+     "meanConfidence": 0.7826,
+     "accuracy": 1
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "count": 15,
+     "meanConfidence": 0.8521000000000001,
+     "accuracy": 1
+    },
+    {
+     "from": 0.9,
+     "to": 1,
+     "count": 77,
+     "meanConfidence": 0.9761779220779219,
+     "accuracy": 1
+    }
+   ],
+   "ece": 0.056745000000000156
+  },
+  "type": {
+   "bins": [
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "count": 1,
+     "meanConfidence": 0.4854,
+     "accuracy": 1
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "count": 4,
+     "meanConfidence": 0.523325,
+     "accuracy": 0.25
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "count": 2,
+     "meanConfidence": 0.6595500000000001,
+     "accuracy": 1
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "count": 3,
+     "meanConfidence": 0.7256666666666667,
+     "accuracy": 0.3333333333333333
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "count": 14,
+     "meanConfidence": 0.8437714285714287,
+     "accuracy": 0.5714285714285714
+    },
+    {
+     "from": 0.9,
+     "to": 1,
+     "count": 76,
+     "meanConfidence": 0.9781763157894737,
+     "accuracy": 0.9736842105263158
+    }
+   ],
+   "ece": 0.07620000000000005
+  }
+ },
+ "sweep": [
+  {
+   "topic": 0.5,
+   "type": 0.5,
+   "coverage": 0.93,
+   "accepted": 93,
+   "acceptedRight": 82,
+   "acceptedAccuracy": 0.8817204301075269,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.5,
+   "type": 0.6,
+   "coverage": 0.9,
+   "accepted": 90,
+   "acceptedRight": 81,
+   "acceptedAccuracy": 0.9,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.5,
+   "type": 0.7,
+   "coverage": 0.89,
+   "accepted": 89,
+   "acceptedRight": 80,
+   "acceptedAccuracy": 0.898876404494382,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.5,
+   "type": 0.75,
+   "coverage": 0.82,
+   "accepted": 82,
+   "acceptedRight": 76,
+   "acceptedAccuracy": 0.926829268292683,
+   "hybridAccuracy": 0.89
+  },
+  {
+   "topic": 0.5,
+   "type": 0.8,
+   "coverage": 0.8,
+   "accepted": 80,
+   "acceptedRight": 74,
+   "acceptedAccuracy": 0.925,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.5,
+   "type": 0.85,
+   "coverage": 0.75,
+   "accepted": 75,
+   "acceptedRight": 72,
+   "acceptedAccuracy": 0.96,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.5,
+   "type": 0.9,
+   "coverage": 0.68,
+   "accepted": 68,
+   "acceptedRight": 65,
+   "acceptedAccuracy": 0.9558823529411765,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.5,
+   "type": 0.95,
+   "coverage": 0.54,
+   "accepted": 54,
+   "acceptedRight": 52,
+   "acceptedAccuracy": 0.9629629629629629,
+   "hybridAccuracy": 0.86
+  },
+  {
+   "topic": 0.6,
+   "type": 0.5,
+   "coverage": 0.9,
+   "accepted": 90,
+   "acceptedRight": 80,
+   "acceptedAccuracy": 0.8888888888888888,
+   "hybridAccuracy": 0.86
+  },
+  {
+   "topic": 0.6,
+   "type": 0.6,
+   "coverage": 0.87,
+   "accepted": 87,
+   "acceptedRight": 79,
+   "acceptedAccuracy": 0.9080459770114943,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.6,
+   "type": 0.7,
+   "coverage": 0.86,
+   "accepted": 86,
+   "acceptedRight": 78,
+   "acceptedAccuracy": 0.9069767441860465,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.6,
+   "type": 0.75,
+   "coverage": 0.79,
+   "accepted": 79,
+   "acceptedRight": 74,
+   "acceptedAccuracy": 0.9367088607594937,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.6,
+   "type": 0.8,
+   "coverage": 0.77,
+   "accepted": 77,
+   "acceptedRight": 72,
+   "acceptedAccuracy": 0.935064935064935,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.6,
+   "type": 0.85,
+   "coverage": 0.72,
+   "accepted": 72,
+   "acceptedRight": 70,
+   "acceptedAccuracy": 0.9722222222222222,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.6,
+   "type": 0.9,
+   "coverage": 0.65,
+   "accepted": 65,
+   "acceptedRight": 63,
+   "acceptedAccuracy": 0.9692307692307692,
+   "hybridAccuracy": 0.84
+  },
+  {
+   "topic": 0.6,
+   "type": 0.95,
+   "coverage": 0.51,
+   "accepted": 51,
+   "acceptedRight": 50,
+   "acceptedAccuracy": 0.9803921568627451,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.7,
+   "type": 0.5,
+   "coverage": 0.88,
+   "accepted": 88,
+   "acceptedRight": 78,
+   "acceptedAccuracy": 0.8863636363636364,
+   "hybridAccuracy": 0.86
+  },
+  {
+   "topic": 0.7,
+   "type": 0.6,
+   "coverage": 0.85,
+   "accepted": 85,
+   "acceptedRight": 77,
+   "acceptedAccuracy": 0.9058823529411765,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.7,
+   "type": 0.7,
+   "coverage": 0.84,
+   "accepted": 84,
+   "acceptedRight": 76,
+   "acceptedAccuracy": 0.9047619047619048,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.7,
+   "type": 0.75,
+   "coverage": 0.77,
+   "accepted": 77,
+   "acceptedRight": 72,
+   "acceptedAccuracy": 0.935064935064935,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.7,
+   "type": 0.8,
+   "coverage": 0.75,
+   "accepted": 75,
+   "acceptedRight": 70,
+   "acceptedAccuracy": 0.9333333333333333,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.7,
+   "type": 0.85,
+   "coverage": 0.7,
+   "accepted": 70,
+   "acceptedRight": 68,
+   "acceptedAccuracy": 0.9714285714285714,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.7,
+   "type": 0.9,
+   "coverage": 0.63,
+   "accepted": 63,
+   "acceptedRight": 61,
+   "acceptedAccuracy": 0.9682539682539683,
+   "hybridAccuracy": 0.84
+  },
+  {
+   "topic": 0.7,
+   "type": 0.95,
+   "coverage": 0.5,
+   "accepted": 50,
+   "acceptedRight": 49,
+   "acceptedAccuracy": 0.98,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.75,
+   "type": 0.5,
+   "coverage": 0.88,
+   "accepted": 88,
+   "acceptedRight": 78,
+   "acceptedAccuracy": 0.8863636363636364,
+   "hybridAccuracy": 0.86
+  },
+  {
+   "topic": 0.75,
+   "type": 0.6,
+   "coverage": 0.85,
+   "accepted": 85,
+   "acceptedRight": 77,
+   "acceptedAccuracy": 0.9058823529411765,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.75,
+   "type": 0.7,
+   "coverage": 0.84,
+   "accepted": 84,
+   "acceptedRight": 76,
+   "acceptedAccuracy": 0.9047619047619048,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.75,
+   "type": 0.75,
+   "coverage": 0.77,
+   "accepted": 77,
+   "acceptedRight": 72,
+   "acceptedAccuracy": 0.935064935064935,
+   "hybridAccuracy": 0.88
+  },
+  {
+   "topic": 0.75,
+   "type": 0.8,
+   "coverage": 0.75,
+   "accepted": 75,
+   "acceptedRight": 70,
+   "acceptedAccuracy": 0.9333333333333333,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.75,
+   "type": 0.85,
+   "coverage": 0.7,
+   "accepted": 70,
+   "acceptedRight": 68,
+   "acceptedAccuracy": 0.9714285714285714,
+   "hybridAccuracy": 0.87
+  },
+  {
+   "topic": 0.75,
+   "type": 0.9,
+   "coverage": 0.63,
+   "accepted": 63,
+   "acceptedRight": 61,
+   "acceptedAccuracy": 0.9682539682539683,
+   "hybridAccuracy": 0.84
+  },
+  {
+   "topic": 0.75,
+   "type": 0.95,
+   "coverage": 0.5,
+   "accepted": 50,
+   "acceptedRight": 49,
+   "acceptedAccuracy": 0.98,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.8,
+   "type": 0.5,
+   "coverage": 0.83,
+   "accepted": 83,
+   "acceptedRight": 74,
+   "acceptedAccuracy": 0.891566265060241,
+   "hybridAccuracy": 0.84
+  },
+  {
+   "topic": 0.8,
+   "type": 0.6,
+   "coverage": 0.81,
+   "accepted": 81,
+   "acceptedRight": 73,
+   "acceptedAccuracy": 0.9012345679012346,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.8,
+   "type": 0.7,
+   "coverage": 0.8,
+   "accepted": 80,
+   "acceptedRight": 72,
+   "acceptedAccuracy": 0.9,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.8,
+   "type": 0.75,
+   "coverage": 0.73,
+   "accepted": 73,
+   "acceptedRight": 68,
+   "acceptedAccuracy": 0.9315068493150684,
+   "hybridAccuracy": 0.86
+  },
+  {
+   "topic": 0.8,
+   "type": 0.8,
+   "coverage": 0.71,
+   "accepted": 71,
+   "acceptedRight": 66,
+   "acceptedAccuracy": 0.9295774647887324,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.8,
+   "type": 0.85,
+   "coverage": 0.66,
+   "accepted": 66,
+   "acceptedRight": 64,
+   "acceptedAccuracy": 0.9696969696969697,
+   "hybridAccuracy": 0.85
+  },
+  {
+   "topic": 0.8,
+   "type": 0.9,
+   "coverage": 0.6,
+   "accepted": 60,
+   "acceptedRight": 58,
+   "acceptedAccuracy": 0.9666666666666667,
+   "hybridAccuracy": 0.83
+  },
+  {
+   "topic": 0.8,
+   "type": 0.95,
+   "coverage": 0.47,
+   "accepted": 47,
+   "acceptedRight": 46,
+   "acceptedAccuracy": 0.9787234042553191,
+   "hybridAccuracy": 0.84
+  },
+  {
+   "topic": 0.85,
+   "type": 0.5,
+   "coverage": 0.78,
+   "accepted": 78,
+   "acceptedRight": 69,
+   "acceptedAccuracy": 0.8846153846153846,
+   "hybridAccuracy": 0.81
+  },
+  {
+   "topic": 0.85,
+   "type": 0.6,
+   "coverage": 0.76,
+   "accepted": 76,
+   "acceptedRight": 68,
+   "acceptedAccuracy": 0.8947368421052632,
+   "hybridAccuracy": 0.82
+  },
+  {
+   "topic": 0.85,
+   "type": 0.7,
+   "coverage": 0.75,
+   "accepted": 75,
+   "acceptedRight": 67,
+   "acceptedAccuracy": 0.8933333333333333,
+   "hybridAccuracy": 0.82
+  },
+  {
+   "topic": 0.85,
+   "type": 0.75,
+   "coverage": 0.68,
+   "accepted": 68,
+   "acceptedRight": 63,
+   "acceptedAccuracy": 0.9264705882352942,
+   "hybridAccuracy": 0.83
+  },
+  {
+   "topic": 0.85,
+   "type": 0.8,
+   "coverage": 0.67,
+   "accepted": 67,
+   "acceptedRight": 62,
+   "acceptedAccuracy": 0.9253731343283582,
+   "hybridAccuracy": 0.83
+  },
+  {
+   "topic": 0.85,
+   "type": 0.85,
+   "coverage": 0.62,
+   "accepted": 62,
+   "acceptedRight": 60,
+   "acceptedAccuracy": 0.967741935483871,
+   "hybridAccuracy": 0.83
+  },
+  {
+   "topic": 0.85,
+   "type": 0.9,
+   "coverage": 0.56,
+   "accepted": 56,
+   "acceptedRight": 54,
+   "acceptedAccuracy": 0.9642857142857143,
+   "hybridAccuracy": 0.81
+  },
+  {
+   "topic": 0.85,
+   "type": 0.95,
+   "coverage": 0.44,
+   "accepted": 44,
+   "acceptedRight": 43,
+   "acceptedAccuracy": 0.9772727272727273,
+   "hybridAccuracy": 0.82
+  },
+  {
+   "topic": 0.9,
+   "type": 0.5,
+   "coverage": 0.69,
+   "accepted": 69,
+   "acceptedRight": 61,
+   "acceptedAccuracy": 0.8840579710144928,
+   "hybridAccuracy": 0.79
+  },
+  {
+   "topic": 0.9,
+   "type": 0.6,
+   "coverage": 0.67,
+   "accepted": 67,
+   "acceptedRight": 60,
+   "acceptedAccuracy": 0.8955223880597015,
+   "hybridAccuracy": 0.8
+  },
+  {
+   "topic": 0.9,
+   "type": 0.7,
+   "coverage": 0.66,
+   "accepted": 66,
+   "acceptedRight": 59,
+   "acceptedAccuracy": 0.8939393939393939,
+   "hybridAccuracy": 0.8
+  },
+  {
+   "topic": 0.9,
+   "type": 0.75,
+   "coverage": 0.59,
+   "accepted": 59,
+   "acceptedRight": 55,
+   "acceptedAccuracy": 0.9322033898305084,
+   "hybridAccuracy": 0.81
+  },
+  {
+   "topic": 0.9,
+   "type": 0.8,
+   "coverage": 0.58,
+   "accepted": 58,
+   "acceptedRight": 54,
+   "acceptedAccuracy": 0.9310344827586207,
+   "hybridAccuracy": 0.81
+  },
+  {
+   "topic": 0.9,
+   "type": 0.85,
+   "coverage": 0.54,
+   "accepted": 54,
+   "acceptedRight": 52,
+   "acceptedAccuracy": 0.9629629629629629,
+   "hybridAccuracy": 0.8
+  },
+  {
+   "topic": 0.9,
+   "type": 0.9,
+   "coverage": 0.48,
+   "accepted": 48,
+   "acceptedRight": 46,
+   "acceptedAccuracy": 0.9583333333333334,
+   "hybridAccuracy": 0.78
+  },
+  {
+   "topic": 0.9,
+   "type": 0.95,
+   "coverage": 0.36,
+   "accepted": 36,
+   "acceptedRight": 35,
+   "acceptedAccuracy": 0.9722222222222222,
+   "hybridAccuracy": 0.79
+  },
+  {
+   "topic": 0.95,
+   "type": 0.5,
+   "coverage": 0.61,
+   "accepted": 61,
+   "acceptedRight": 53,
+   "acceptedAccuracy": 0.8688524590163934,
+   "hybridAccuracy": 0.78
+  },
+  {
+   "topic": 0.95,
+   "type": 0.6,
+   "coverage": 0.59,
+   "accepted": 59,
+   "acceptedRight": 52,
+   "acceptedAccuracy": 0.8813559322033898,
+   "hybridAccuracy": 0.79
+  },
+  {
+   "topic": 0.95,
+   "type": 0.7,
+   "coverage": 0.58,
+   "accepted": 58,
+   "acceptedRight": 51,
+   "acceptedAccuracy": 0.8793103448275862,
+   "hybridAccuracy": 0.79
+  },
+  {
+   "topic": 0.95,
+   "type": 0.75,
+   "coverage": 0.53,
+   "accepted": 53,
+   "acceptedRight": 49,
+   "acceptedAccuracy": 0.9245283018867925,
+   "hybridAccuracy": 0.8
+  },
+  {
+   "topic": 0.95,
+   "type": 0.8,
+   "coverage": 0.52,
+   "accepted": 52,
+   "acceptedRight": 48,
+   "acceptedAccuracy": 0.9230769230769231,
+   "hybridAccuracy": 0.8
+  },
+  {
+   "topic": 0.95,
+   "type": 0.85,
+   "coverage": 0.48,
+   "accepted": 48,
+   "acceptedRight": 46,
+   "acceptedAccuracy": 0.9583333333333334,
+   "hybridAccuracy": 0.79
+  },
+  {
+   "topic": 0.95,
+   "type": 0.9,
+   "coverage": 0.43,
+   "accepted": 43,
+   "acceptedRight": 41,
+   "acceptedAccuracy": 0.9534883720930233,
+   "hybridAccuracy": 0.78
+  },
+  {
+   "topic": 0.95,
+   "type": 0.95,
+   "coverage": 0.32,
+   "accepted": 32,
+   "acceptedRight": 31,
+   "acceptedAccuracy": 0.96875,
+   "hybridAccuracy": 0.79
+  }
+ ]
+}
