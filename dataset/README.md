@@ -116,7 +116,7 @@ This folder is the detailed audit trail. It contains 69 one-off record files fro
 | `human-feedback-test-r4.json` | 1 | Human feedback supplied to the final test regeneration |
 | `queue-test-round1.json` | 1 | Saved first-round queue used during the auto-fix process |
 
-Timestamped JSONL filenames use UTC in `YYYY-MM-DDTHHMMSS` form. Each line is one Bedrock request and response. These files are evidence for the report and are not inputs to the final tagging pipeline.
+Timestamped JSONL filenames use UTC in `YYYY-MM-DDTHHMMSS` form. Each line is one Bedrock request attempt, including either the response or the recorded error. These files are evidence for the report and are not inputs to the final tagging pipeline.
 
 ## How the dataset was produced
 
@@ -149,7 +149,7 @@ The process was:
 2. `generate_comments.py` filled those rows with synthetic comments and recorded every model call.
 3. `check_comments.py` compared each comment with its intended topic, type and style.
 4. `autofix.py` regenerated checker mismatches with a specific reason explaining what needed to change.
-5. `review_tool.py` presented checker flags and a random sample of passes for human review.
+5. `review_tool.py` supported a full human review of the tuning set and the first 100 test comments. Later rounds focused on checker flags and a random sample of checker passes.
 6. Accepted comments remained in the two CSV files as the evaluation ground truth.
 
 The ground truth therefore comes from intended generation tags, automated checking and human review. It is not an independently labelled real-world dataset. This is a limitation of the proof of concept.
@@ -185,7 +185,7 @@ The optional real-comment overlap check runs only when `REAL_SAMPLE_PATH` points
 
 ### Run the automated checker
 
-Preparing a queue from existing checker results makes no Bedrock calls:
+Preparing a queue from existing checker results makes no Bedrock calls, but it overwrites the matching queue record. Run it on a clean copy or a new branch if you need to preserve the completed evidence exactly:
 
 ```bash
 uv run dataset/scripts/check_comments.py queue --set test --sample 30
