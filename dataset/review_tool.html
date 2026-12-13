@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment review</title>
+<style>
+  :root {
+    --bg: #f4f2ea; --card: #fff; --ink: #1d1d1b; --muted: #6b6a64; --line: #e3e0d5;
+    --ok: #1f8a4c; --ok-soft: #e3f4ea; --bad: #c0392b; --bad-soft: #fbe6e3; --accent: #2f5d8a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Amazon Ember", "Helvetica Neue", Arial, sans-serif; font-size: 15px; line-height: 1.45;
+  }
+  header {
+    display: flex; align-items: center; gap: 20px; padding: 10px 28px;
+    border-bottom: 1px solid var(--line); background: rgba(255,255,255,.5); flex-wrap: wrap;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  .progress { flex: 1 1 160px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; display: flex; }
+  .progress .ok { background: var(--ok); } .progress .bad { background: var(--bad); }
+  .counts { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .counts b.ok { color: var(--ok); } .counts b.bad { color: var(--bad); }
+  select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+
+  main { display: grid; grid-template-columns: minmax(340px, 520px) minmax(340px, 620px); gap: 28px;
+         justify-content: center; padding: 16px 28px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; } }
+
+  .stage { position: relative; }
+  .flag { margin-top: 10px; font-size: 13px; background: #fff6e0; border-left: 3px solid #d9a400; padding: 5px 9px; border-radius: 4px; }
+  .ask { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
+  .card {
+    position: relative; background: var(--card); border-radius: 18px; padding: 20px 24px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.08); touch-action: pan-y; user-select: none; cursor: grab;
+    transition: transform .25s ease, opacity .25s ease;
+  }
+  .card.dragging { transition: none; cursor: grabbing; }
+  .card .text.longtext { font-size: 15px; line-height: 1.45; }
+  .card .text { max-height: max(90px, calc(100vh - 560px)); overflow-y: auto; }
+  .card .id { font-size: 12px; color: var(--muted); letter-spacing: .04em; display: flex; justify-content: space-between; }
+  .card .text { font-size: 20px; line-height: 1.4; margin: 12px 0 16px; white-space: pre-wrap; word-break: break-word; min-height: 90px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 12px; padding: 3px 9px; border-radius: 99px; background: #efede5; color: #444; }
+  .tag.type-bug { background: #fde8d8; } .tag.type-feature_request { background: #e2ecf7; } .tag.type-other { background: #ecebe5; }
+  .stamp {
+    position: absolute; top: 44px; padding: 6px 14px; border: 3px solid; border-radius: 8px;
+    font-weight: 700; font-size: 20px; letter-spacing: .08em; opacity: 0; pointer-events: none;
+  }
+  .stamp.ok { right: 22px; color: var(--ok); transform: rotate(10deg); }
+  .stamp.bad { left: 22px; color: var(--bad); transform: rotate(-10deg); }
+  .prev { margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .prev .ok { color: var(--ok); font-weight: 600; } .prev .bad { color: var(--bad); font-weight: 600; }
+
+  .problem-box { margin-top: 12px; background: #fff; border-radius: 14px; padding: 14px 16px; border: 1px solid var(--line); }
+  .problem-box h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line);
+          background: #fff; cursor: pointer; }
+  .chip kbd { margin-right: 4px; }
+  .chip.on { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+  textarea { width: 100%; font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; resize: vertical; min-height: 44px; height: 44px; }
+
+  .buttons { display: flex; gap: 12px; margin-top: 12px; }
+  .buttons button { flex: 1; font: inherit; font-weight: 600; padding: 12px; border-radius: 12px; border: none; cursor: pointer; }
+  .btn-bad { background: var(--bad-soft); color: var(--bad); } .btn-ok { background: var(--ok-soft); color: var(--ok); }
+  .btn-undo { flex: 0 0 auto !important; background: #ecebe5; color: #444; }
+  .keys { margin-top: 10px; font-size: 12px; color: var(--muted); text-align: center; }
+  kbd { font-family: inherit; font-size: 11px; padding: 1px 5px; border: 1px solid #ccc; border-bottom-width: 2px; border-radius: 4px; background: #fff; }
+
+  .rules { background: #fff; border-radius: 18px; padding: 4px 22px 10px; box-shadow: 0 4px 16px rgba(0,0,0,.05); align-self: start;
+           font-size: 14px; max-height: calc(100vh - 92px); overflow-y: auto; }
+  .rule { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .rule:last-child { border-bottom: none; }
+  .rule .kind { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .rule h2 { font-size: 15px; margin: 1px 0 4px; }
+  .rule h2 code { font-size: 13px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .rule p { margin: 2px 0; }
+  .rule .lead { font-weight: 600; color: var(--muted); font-size: 13px; margin-right: 4px; }
+  .rule .check { background: #f6f5ef; border-left: 3px solid var(--accent); padding: 4px 10px; border-radius: 4px; margin-top: 6px; }
+  .auto { display: inline-block; margin-top: 4px; font-size: 13px; padding: 2px 8px; border-radius: 6px; }
+  .auto.pass { background: var(--ok-soft); color: var(--ok); } .auto.fail { background: var(--bad-soft); color: var(--bad); }
+  .rule ul { margin: 4px 0 0; padding-left: 18px; }
+  .opts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 7px; }
+  .opt { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); background: #fff; cursor: help; }
+  .opt.cur { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  details.all { margin-top: 5px; font-size: 13px; }
+  details.all summary { cursor: pointer; color: var(--accent); }
+  details.all dl { margin: 6px 0 0; }
+  details.all dt { font-weight: 600; margin-top: 6px; }
+  details.all dt.cur::after { content: "  ← this comment"; color: var(--accent); font-weight: 400; }
+  details.all dd { margin: 0 0 0 0; color: #444; }
+
+  .done { text-align: center; padding: 60px 20px; }
+  .done h2 { margin: 0 0 8px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #333; color: #fff;
+           padding: 8px 14px; border-radius: 8px; font-size: 13px; opacity: 0; transition: opacity .2s; }
+  .toast.show { opacity: .92; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">Comment review</h1>
+  <div class="progress"><div class="ok" id="bar-ok"></div><div class="bad" id="bar-bad"></div></div>
+  <div class="counts" id="counts"></div>
+  <select id="mode" title="Which comments to show">
+    <option value="unreviewed">Unreviewed</option>
+    <option value="problem">Mismatches only</option>
+    <option value="all">All</option>
+  </select>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const SWIPE_THRESHOLD = 110;
+const state = { items: [], rules: null, reasons: [], queue: [], pos: 0, history: [], reasons_on: new Set(), mode: "unreviewed" };
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const words = (t) => t.trim().split(/\s+/).filter(Boolean).length;
+
+const toast = (msg) => {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove("show"), 1600);
+};
+
+const load = async () => {
+  const res = await fetch("/api/items");
+  const data = await res.json();
+  state.items = data.items;
+  state.rules = data.rules;
+  state.reasons = data.reasons;
+  $("#title").textContent = `Review: ${data.set}`;
+  buildQueue();
+  render();
+};
+
+const buildQueue = () => {
+  const keep = {
+    unreviewed: (i) => !i.review,
+    problem: (i) => i.review?.verdict === "problem",
+    all: () => true,
+  }[state.mode];
+  state.queue = state.items.filter(keep);
+  state.pos = 0;
+};
+
+const current = () => state.queue[state.pos];
+
+const autoCheck = (item) => {
+  const n = words(item.text);
+  const checks = {
+    terse: [n <= 3, `${n} word${n === 1 ? "" : "s"} (max 3)`],
+    long: [n >= 60, `${n} words (min 60)`],
+    plain: [n >= 4 && n <= 15, `${n} words (target 4 to 15)`],
+    bare_title: [n <= 8, `${n} words`],
+  }[item.style];
+  if (!checks) return `<span class="auto" style="background:#f0efe8;color:#666">${n} words</span>`;
+  const [pass, label] = checks;
+  return `<span class="auto ${pass ? "pass" : "fail"}">${pass ? "✓" : "✗"} ${label}</span>`;
+};
+
+const optionList = (kind, current, describe) => {
+  const entries = Object.entries(state.rules[kind]);
+  const chips = entries.map(([id, r]) =>
+    `<span class="opt ${id === current ? "cur" : ""}" title="${esc(describe(r))}">${esc(r.label)}</span>`).join("");
+  const list = entries.map(([id, r]) =>
+    `<dt class="${id === current ? "cur" : ""}">${esc(r.label)} <code>${esc(id)}</code></dt><dd>${esc(describe(r))}</dd>`).join("");
+  return `<div class="opts">${chips}</div>
+    <details class="all"><summary>Compare all ${entries.length} options</summary><dl>${list}</dl></details>`;
+};
+
+const renderRules = (item) => {
+  const topic = state.rules.topic[item.topic];
+  const type = state.rules.type[item.type];
+  const style = state.rules.style[item.style];
+  const note = item.note ? state.rules.note[item.note] : null;
+  return `
+    <div class="rule">
+      <div class="kind">Topic: what it's mainly about</div>
+      <h2>${esc(topic.label)}<code>${esc(item.topic)}</code></h2>
+      <p><span class="lead">Covers</span>${esc(topic.covers)}</p>
+      <p><span class="lead">Not</span>${esc(topic.not)}</p>
+      <p><span class="lead">e.g.</span>“${esc(topic.example)}”</p>
+      ${optionList("topic", item.topic, (r) => r.covers)}
+    </div>
+    <div class="rule">
+      <div class="kind">Type: bug, request or other</div>
+      <h2>${esc(type.label)}<code>${esc(item.type)}</code></h2>
+      <p>${esc(type.rule)}</p>
+      <div class="check">${esc(type.check)}</div>
+      ${optionList("type", item.type, (r) => r.rule)}
+    </div>
+    <div class="rule">
+      <div class="kind">Style: how it's written</div>
+      <h2>${esc(style.label)}<code>${esc(item.style)}</code></h2>
+      <p>${esc(style.rule)}</p>
+      ${autoCheck(item)}
+      ${optionList("style", item.style, (r) => r.rule)}
+    </div>
+    ${note ? `
+    <div class="rule">
+      <div class="kind">Note: extra constraint</div>
+      <h2>${esc(note.label)}<code>${esc(item.note)}</code></h2>
+      <p>${esc(note.rule)}</p>
+    </div>` : ""}
+    <div class="rule">
+      <div class="kind">Every comment</div>
+      <ul>${state.rules.general.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+    </div>`;
+};
+
+const renderCounts = () => {
+  const total = state.items.length;
+  const ok = state.items.filter((i) => i.review?.verdict === "ok").length;
+  const bad = state.items.filter((i) => i.review?.verdict === "problem").length;
+  $("#bar-ok").style.width = `${(100 * ok) / total}%`;
+  $("#bar-bad").style.width = `${(100 * bad) / total}%`;
+  $("#counts").innerHTML = `${ok + bad} / ${total} reviewed · <b class="ok">${ok} match</b> · <b class="bad">${bad} mismatch</b>`;
+};
+
+const render = () => {
+  renderCounts();
+  const item = current();
+  if (!item) {
+    $("#main").innerHTML = `<div class="done" style="grid-column:1/-1">
+      <h2>Nothing left in this view</h2>
+      <p>Reviews are saved. Switch the view in the top right to see mismatches or all comments.</p>
+      ${state.history.length ? `<p><kbd>Z</kbd> undoes the last swipe.</p>` : ""}
+    </div>`;
+    return;
+  }
+  state.reasons_on = new Set(item.review?.reasons ?? []);
+  const prev = item.review
+    ? `<div class="prev">Previously marked <span class="${item.review.verdict === "ok" ? "ok" : "bad"}">${item.review.verdict === "ok" ? "matches" : "doesn't match"}</span>. Swiping again replaces it.</div>`
+    : "";
+  $("#main").innerHTML = `
+    <section>
+      <p class="ask">Does this generated comment fit the tags it was written for, and read like a real person typed it? You're judging the dataset row, not the customer's problem.</p>
+      <div class="stage">
+        <div class="card" id="card">
+          <div class="stamp ok">MATCHES</div><div class="stamp bad">MISMATCH</div>
+          <div class="id"><span>${esc(item.id)}</span><span>${state.pos + 1} of ${state.queue.length} in view</span></div>
+          <div class="text ${words(item.text) > 40 ? "longtext" : ""}">${esc(item.text)}</div>
+          <div class="tags">
+            <span class="tag">${esc(item.topic)}</span>
+            <span class="tag type-${esc(item.type)}">${esc(item.type)}</span>
+            <span class="tag">${esc(item.style)}</span>
+            ${item.note ? `<span class="tag">${esc(item.note)}</span>` : ""}
+          </div>
+          ${item.checker ? `<div class="flag"><b>Checker flagged:</b> ${esc(item.checker.reason)}</div>` : ""}
+          ${prev}
+        </div>
+      </div>
+      <div class="problem-box">
+        <h3>Why doesn't it match? (optional, saved with a left swipe)</h3>
+        <div class="chips">${state.reasons.map((r) =>
+          `<button class="chip ${state.reasons_on.has(r.id) ? "on" : ""}" data-reason="${r.id}"><kbd>${r.key}</kbd>${esc(r.label)}</button>`).join("")}</div>
+        <textarea id="note" placeholder="What's wrong? This can become --feedback when regenerating.">${esc(item.review?.note ?? "")}</textarea>
+      </div>
+      <div class="buttons">
+        <button class="btn-undo" id="undo" title="Undo last swipe (Z)">↶</button>
+        <button class="btn-bad" id="bad">← Doesn't match</button>
+        <button class="btn-ok" id="ok">Matches tags →</button>
+      </div>
+      <div class="keys"><kbd>←</kbd>/<kbd>A</kbd> doesn't match · <kbd>→</kbd>/<kbd>D</kbd> matches · <kbd>1</kbd>–<kbd>5</kbd> reasons · <kbd>N</kbd> note · <kbd>Esc</kbd> leave note · <kbd>Z</kbd> undo</div>
+    </section>
+    <aside class="rules">${renderRules(item)}</aside>`;
+
+  document.querySelectorAll(".chip").forEach((el) => el.addEventListener("click", () => toggleReason(el.dataset.reason)));
+  $("#ok").addEventListener("click", () => swipe("ok"));
+  $("#bad").addEventListener("click", () => swipe("problem"));
+  $("#undo").addEventListener("click", undo);
+  attachDrag($("#card"));
+};
+
+const toggleReason = (id) => {
+  state.reasons_on.has(id) ? state.reasons_on.delete(id) : state.reasons_on.add(id);
+  document.querySelector(`.chip[data-reason="${id}"]`)?.classList.toggle("on", state.reasons_on.has(id));
+};
+
+const setStamp = (dx) => {
+  const card = $("#card");
+  if (!card) return;
+  card.querySelector(".stamp.ok").style.opacity = Math.max(0, Math.min(1, dx / SWIPE_THRESHOLD));
+  card.querySelector(".stamp.bad").style.opacity = Math.max(0, Math.min(1, -dx / SWIPE_THRESHOLD));
+};
+
+const attachDrag = (card) => {
+  let startX = null;
+  let dx = 0;
+  card.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    startX = e.clientX;
+    dx = 0;
+    card.classList.add("dragging");
+    card.setPointerCapture(e.pointerId);
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (startX === null) return;
+    dx = e.clientX - startX;
+    card.style.transform = `translateX(${dx}px) rotate(${dx / 20}deg)`;
+    setStamp(dx);
+  });
+  const end = () => {
+    if (startX === null) return;
+    startX = null;
+    card.classList.remove("dragging");
+    if (Math.abs(dx) >= SWIPE_THRESHOLD) {
+      swipe(dx > 0 ? "ok" : "problem");
+    } else {
+      card.style.transform = "";
+      setStamp(0);
+    }
+  };
+  card.addEventListener("pointerup", end);
+  card.addEventListener("pointercancel", end);
+};
+
+const post = async (body) => {
+  const res = await fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(`Save failed (${res.status})`);
+  return res.json();
+};
+
+let busy = false;
+const swipe = async (verdict) => {
+  const item = current();
+  if (!item || busy) return;
+  busy = true;
+  const note = $("#note")?.value.trim() ?? "";
+  const reasons = verdict === "problem" ? [...state.reasons_on] : [];
+  const card = $("#card");
+  const dir = verdict === "ok" ? 1 : -1;
+  setStamp(dir * SWIPE_THRESHOLD);
+  card.style.transform = `translateX(${dir * 700}px) rotate(${dir * 25}deg)`;
+  card.style.opacity = "0";
+  try {
+    const { review } = await post({ id: item.id, verdict, reasons, note: verdict === "problem" ? note : "" });
+    state.history.push({ id: item.id, before: item.review ?? null });
+    item.review = review;
+    await new Promise((r) => setTimeout(r, 180));
+    if (state.mode === "all" || (state.mode === "problem" && verdict === "problem")) state.pos += 1;
+    else state.queue.splice(state.pos, 1);
+  } catch (err) {
+    toast(err.message);
+  }
+  busy = false;
+  render();
+};
+
+const undo = async () => {
+  const last = state.history.pop();
+  if (!last || busy) return;
+  const item = state.items.find((i) => i.id === last.id);
+  try {
+    await post(last.before
+      ? { id: item.id, verdict: last.before.verdict, reasons: last.before.reasons, note: last.before.note }
+      : { id: item.id, verdict: null });
+  } catch (err) {
+    state.history.push(last);
+    return toast(err.message);
+  }
+  item.review = last.before;
+  const idx = state.queue.indexOf(item);
+  if (idx >= 0) state.pos = idx;
+  else { state.queue.splice(state.pos, 0, item); }
+  toast(`Undid ${item.id}`);
+  render();
+};
+
+document.addEventListener("keydown", (e) => {
+  const inNote = document.activeElement?.id === "note";
+  if (inNote) {
+    if (e.key === "Escape") document.activeElement.blur();
+    return;
+  }
+  if (e.target.tagName === "SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  const reason = state.reasons.find((r) => r.key === key);
+  if (key === "arrowright" || key === "d") swipe("ok");
+  else if (key === "arrowleft" || key === "a") swipe("problem");
+  else if (key === "z" || key === "backspace") undo();
+  else if (key === "n") { e.preventDefault(); $("#note")?.focus(); }
+  else if (reason) toggleReason(reason.id);
+  else return;
+  e.preventDefault();
+});
+
+$("#mode").addEventListener("change", (e) => {
+  state.mode = e.target.value;
+  buildQueue();
+  render();
+});
+
+load().catch((err) => {
+  $("#main").innerHTML = `<div class="done"><h2>Couldn't load comments</h2><p>${esc(err.message)}</p></div>`;
+});
+</script>
+</body>
+</html>
