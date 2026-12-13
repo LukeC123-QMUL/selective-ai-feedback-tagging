@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.tmp
+.venv/
+node_modules/
+dist/
+.env
+.env.*
+.DS_Store
+# Real customer feedback must never be committed
+*feedback-records*.json
