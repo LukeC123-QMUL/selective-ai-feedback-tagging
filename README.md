@@ -16,27 +16,6 @@ The evaluation measures accuracy, coverage (the share of comments the Decider ha
 
 ## Dataset
 
-All comments are synthetic. They were written by LLMs on Amazon Bedrock to fill a scenario matrix of topic, comment type and writing style, then checked by an LLM checker and reviewed by hand. No real customer feedback is included.
+The repository contains 100 synthetic tuning comments and 400 synthetic test comments. LLMs generated the comments from a scenario matrix, then an automated checker and human reviewer checked them against their intended topic, type and writing style. No real customer feedback is included.
 
-| Set | Size | Generator | Use |
-|---|---|---|---|
-| Tuning | 100 | Claude Sonnet 5.5 | Choosing option wording, thresholds and calibration |
-| Test | 400 | Llama 4 Maverick (345), Claude Sonnet 5.5 (55) | Final evaluation, run once |
-
-Key files:
-
-- `scenario-matrix-2026-11-12.md`: how many comments of each kind, and why
-- `labelling-guide-2026-11-12.md`: definitions and edge cases for every tag
-- `slots-tuning.csv`, `slots-test.csv`: the dataset. `generated_text` is the model output; `text` is the reviewed version
-- `reviews-*.json`, `checker-*.json`, `autofix-history.json`, `time-log.csv`: review and checking records
-- `runs/`: every Bedrock request and response
-
-Scripts (run with [uv](https://docs.astral.sh/uv/)):
-
-| Script | Purpose |
-|---|---|
-| `generate_slots.py` | Builds the slot files from the scenario matrix |
-| `generate_comments.py` | Generates comment text with raw Bedrock Converse calls |
-| `review_tool.py` | Local swipe-style review UI (binds to 127.0.0.1 only) |
-| `check_comments.py` | LLM checker: calibration against human reviews, screening, review queues |
-| `autofix.py` | Regenerates checker-flagged comments using the checker's reason as feedback |
+See [`dataset/README.md`](dataset/README.md) for the final CSV files, label definitions, end-to-end process, evidence records and commands for rerunning the tools.
