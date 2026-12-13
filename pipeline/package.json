@@ -7,7 +7,8 @@
   "scripts": {
     "build": "tsc --noEmit",
     "test": "vitest run",
-    "baseline": "tsx src/cli/baseline.ts"
+    "baseline": "tsx src/cli/baseline.ts",
+    "decider": "tsx src/cli/decider.ts"
   },
   "license": "MIT",
   "dependencies": {
