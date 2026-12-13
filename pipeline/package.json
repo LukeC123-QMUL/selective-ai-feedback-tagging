@@ -1,0 +1,23 @@
+{
+  "name": "selective-ai-feedback-tagging-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tagging pipeline and evaluation: Nova Micro baseline, Strands Decider path and confidence-gated router",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test": "vitest run",
+    "baseline": "tsx src/cli/baseline.ts"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1189.0",
+    "csv-parse": "^7.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
