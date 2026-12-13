@@ -8,7 +8,8 @@ import { COMMENT_TYPES, TOPICS, TOPIC_IDS, TYPE_IDS, isCommentType, isTopic, typ
 
 export const NOVA_MICRO_MODEL_ID = "us.amazon.nova-micro-v1:0";
 
-// On-demand us-east-1 prices, USD per 1,000 tokens (https://aws.amazon.com/bedrock/pricing/).
+// Standard tier, US East (N. Virginia), geo cross-region: $0.035 / $0.14 per 1M tokens.
+// Source: https://aws.amazon.com/bedrock/pricing/ (checked 13 December 2026).
 export const NOVA_MICRO_PRICE = { inputPer1k: 0.000035, outputPer1k: 0.00014 };
 
 const describe = (options: Record<string, string>) =>

@@ -16,7 +16,7 @@ export const TOPICS = {
   account_access: "Signing in, the Amazon account requirement, changing email or password, profile access.",
   discovery: "Search, filters, lists, recommendations, where to watch.",
   site_reliability:
-    "Errors, crashes, reloads, freezes, slowness or failed saves when the area isn't clear or is the site as a whole.",
+    "Errors, crashes, reloads, freezes, slowness or failed saves when the area isn't clear or is the site as a whole. If the failure is in a specific area (for example search, sign-in, ratings, reviews or corrections), choose that area instead.",
   general_feedback:
     "Praise, complaints or requests with no specific area, 'nothing' or 'N/A', film opinions, a bare title, a misclicked smiley, gibberish.",
 } as const;
