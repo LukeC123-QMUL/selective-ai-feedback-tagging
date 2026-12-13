@@ -1,0 +1,4 @@
+{
+ "U-0053": "A checker found this mismatch with the slot's tags: It is nearly a paraphrase of U-0005 (same AI-summary complaint, same \"robot\" and \"who checks/writes it\" points), so it reads like a duplicate generation rather than an independent real comment; the topic, type and style are otherwise fine. Rewrite so the comment clearly fits its topic, type, style and note.",
+ "U-0091": "A checker found this mismatch with the slot's tags: It is all lower case with the apostrophe missing from 'its', which reads as casual_typos rather than plain; the topic and type are fine. Rewrite so the comment clearly fits its topic, type, style and note."
+}

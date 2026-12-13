@@ -1,0 +1,5 @@
+date,task,minutes,notes
+2026-12-13,Review tuning set (100 comments) in swipe tool,45,95 matched first time; 5 flagged; excludes lunch break
+2026-12-13,Review test set T-0001 to T-0100 in swipe tool,33,91 matched; 9 flagged; estimated from session times 14:12-14:45
+2026-12-13,Review checker queue (39 test comments),15,7 of 9 checker flags upheld; 30/30 sampled passes matched; estimated 15:00-15:15
+2026-12-13,Review final queues (7 test + 15 tuning),15,6/7 test and 15/15 tuning matched; estimated 15:20-15:35

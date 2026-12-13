@@ -1,0 +1,111 @@
+{
+ "U-0003": {
+  "id": "U-0003",
+  "topic": "moderation_and_ratings",
+  "type": "other",
+  "style": "multi_issue",
+  "note": null,
+  "text": "A lot of the reviews on some films look fake to me, they all sound the same and give 10 stars the day it comes out. The ratings also look too high for a poor film. I'm not good with computers but it doesn't seem right.",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Fake-looking reviews and inflated ratings are about rating integrity, there is no failure and no ask, and it has two related issues, so it fits multi_issue."
+ },
+ "U-0004": {
+  "id": "U-0004",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word imperative asking for faster correction approvals fits data_accuracy (the corrections process) and feature_request, and it is terse.",
+  "text": "Approve corrections faster"
+ },
+ "U-0005": {
+  "id": "U-0005",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It dislikes the AI summary, adds a second concern about who checks it, and makes no ask, so ai_content, other and multi_issue fit.",
+  "text": "I don't like the AI summary at the top of the reviews, it sounds like a robot wrote it. I would rather read what real people said. Also I don't know who checks it is right."
+ },
+ "U-0009": {
+  "id": "U-0009",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long, rambling account of the report button failing with an error is a moderation_and_ratings bug (reporting reviews), and it runs over 60 words.",
+  "text": "Tried to report a review that is obviously spam, same copied paragraph posted under like five different titles. I click report, the little box pops up, I pick a reason, hit submit and it just spins and then says something went wrong. Tried it four times on two browsers. Same thing every time. The review is still sitting there a day later. If you want the fake stuff gone then the report button needs to actually work. Honestly baffling that it is this broken."
+ },
+ "U-0024": {
+  "id": "U-0024",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A Spanish question about the page being slow, with no clear failure or ask, fits site_reliability and other, and the style is non_english.",
+  "text": "¿Es normal que la página tarde tanto a veces? No sé si es mi internet o es la página."
+ },
+ "U-0033": {
+  "id": "U-0033",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Describes site-wide freezing and reloading, which is a site_reliability bug in plain style.",
+  "text": "Site keeps freezing and reloading every few seconds. It's unusable."
+ },
+ "U-0034": {
+  "id": "U-0034",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"Add dark mode\" is a bare feature ask with no specific area from the topic list, so general_feedback fits, and it is terse at three words.",
+  "text": "Add dark mode"
+ },
+ "U-0035": {
+  "id": "U-0035",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An ad banner covering the submit button on mobile is a usability problem that blocks the task, so bug fits, and the typos and lower case make it casual_typos.",
+  "text": "cant tap the submit button on my phone cuz the ad banner covers it, tried like 5 times"
+ },
+ "U-0051": {
+  "id": "U-0051",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The report button erroring is a moderation_and_ratings bug, and the fictional name and example.com email make it pii.",
+  "text": "tried to report a spam review but the report button just gives an error every time. im Maya Collins maya.collins@example.com"
+ },
+ "U-0053": {
+  "id": "U-0053",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The comment is about the AI summary (generic output, unclear source reviews, not useful), makes no ask and describes no failure, so 'other' fits, and the two distinct complaints suit multi_issue.",
+  "text": "The AI summary on top of the reviews is very generic, it says almost same thing for every movie. Also I am not sure which reviews it is using for the summary. Not very useful for me."
+ },
+ "U-0060": {
+  "id": "U-0060",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"Love this site\" is three words of general praise with no specific area and no failure or ask, so general_feedback, other and terse all fit.",
+  "text": "Love this site"
+ },
+ "U-0063": {
+  "id": "U-0063",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A login loop after Amazon sign-in is an account access failure, so bug fits, and it is written in a plain style.",
+  "text": "Signed in with my Amazon account but it keeps sending me back to the login page."
+ },
+ "U-0069": {
+  "id": "U-0069",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Mostly positive comments on filters, where-to-watch links and search, all discovery. The homepage-link remark is a mild complaint with no ask, so other fits.",
+  "text": "I like the genre filters on the search page, they are helpful. I would also say that the \"where to watch\" links are a nice touch, though some of them only point to the provider's homepage. Overall the search is quite good and I find most of what I look for."
+ },
+ "U-0084": {
+  "id": "U-0084",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer explains a misclicked smiley and raises no real issue, so general_feedback and other fit.",
+  "text": "Sorry, I pressed the wrong smiley face by accident. I meant to press the happy one. I am not good with these websites."
+ },
+ "U-0091": {
+  "id": "U-0091",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is general praise with no specific area and no ask or failure, in a plain one-issue style of about 11 words.",
+  "text": "Honestly it's fine the way it is. Works well for me."
+ }
+}

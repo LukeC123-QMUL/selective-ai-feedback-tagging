@@ -1,0 +1,2399 @@
+{
+ "T-0006": {
+  "id": "T-0006",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Ratings failing to save is a clear failure, and the ratings area makes moderation_and_ratings a plausible topic; terse at three words.",
+  "text": "Ratings not saving"
+ },
+ "T-0007": {
+  "id": "T-0007",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word opinion on AI summaries with no failure and no ask, so ai_content, other and terse all fit.",
+  "text": "AI summaries ok"
+ },
+ "T-0008": {
+  "id": "T-0008",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Title search returns random results, which is a discovery bug, written in lower-case casual style with a missing apostrophe.",
+  "text": "cant search for older movies by title, just gets a bunch of random results"
+ },
+ "T-0010": {
+  "id": "T-0010",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic opening about anonymous trashing of work, followed by a request for email verification, fits moderation_and_ratings and feature_request.",
+  "text": "Oh great, another platform where people can anonymously trash my life's work without consequence. Can you at least require users to verify their email before posting a review?"
+ },
+ "T-0014": {
+  "id": "T-0014",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Raises fake reviews and people rating their own films, both moderation issues, with no ask, so other fits.",
+  "text": "i've seen some fake reviews, its really annoying and not fair to real users, also some people rate their own films"
+ },
+ "T-0015": {
+  "id": "T-0015",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Several complaints about AI summaries, no failure and no ask, so ai_content and other fit.",
+  "text": "im not sure i like the new ai summaries, they seem ok but i dont really understand how they work and sometimes i dont agree with them, also i think they might be misleading for some people"
+ },
+ "T-0030": {
+  "id": "T-0030",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The mobile submit button not working is a usability-area bug, with mild swearing ('bloody') and an angry tone fitting the profanity style.",
+  "text": "on mobile the submit review button just doesnt bloody work what a fiasco"
+ },
+ "T-0044": {
+  "id": "T-0044",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Long frustrated rant about confusing menus, finding things and ads fits usability and other, with no explicit ask.",
+  "text": "I'm so frustrated with this site, it's like they want to make it hard for you to find what you're looking for. Every time I try to do something, it takes me ages to figure out how. The menus are confusing, the search doesn't work properly, and don't even get me started on the ads. It's just so frustrating. I'm starting to think it's just not designed for people like me."
+ },
+ "T-0101": {
+  "id": "T-0101",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a genre filter in search, which fits discovery and feature_request in a casual typo style.",
+  "text": "cant u just add a filter for genre in the search, it would be so much easier to find what im looking for"
+ },
+ "T-0102": {
+  "id": "T-0102",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a bigger search bar because of mobile typing difficulty, which is a usability request, and the style is casual lowercase.",
+  "text": "can we make the search bar bigger? hard to type on mobile"
+ },
+ "T-0103": {
+  "id": "T-0103",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Recommendations section failing to load and showing irrelevant or repeated titles is a discovery bug, and it lists a few related issues.",
+  "text": "I have encountered an issue with the 'More like this' section, where it often fails to display relevant titles and sometimes doesn't load at all. The recommendations are also inconsistent, sometimes repeating titles I've already seen. I was expecting a more refined experience."
+ },
+ "T-0104": {
+  "id": "T-0104",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a change to stop review bombing, which fits moderation_and_ratings and feature_request in plain style.",
+  "text": "Can you please make it harder for people to review bomb movies?"
+ },
+ "T-0105": {
+  "id": "T-0105",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Includes a fictional name and example.com email with general praise and no ask, fitting general_feedback, other and pii.",
+  "text": "Been on here since forever as Marcus Delaney, marcus.delaney@example.com. Site keeps getting better, good work."
+ },
+ "T-0106": {
+  "id": "T-0106",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Casual lowercase request for a longer review character limit fits review_requirements and feature_request.",
+  "text": "cant we just have a longer review limit? 500 chars is way too short"
+ },
+ "T-0107": {
+  "id": "T-0107",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word login failure fits account_access, bug and terse.",
+  "text": "Cannot log in"
+ },
+ "T-0108": {
+  "id": "T-0108",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Fictional email included, and the wish to change email without a new account fits account_access and feature_request.",
+  "text": "Hi, it's Emma at emmawilson@example.com. I wish I could change my email address without having to create a new account"
+ },
+ "T-0109": {
+  "id": "T-0109",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word crash complaint with no clear area fits site_reliability, bug and terse.",
+  "text": "keeps crashing me"
+ },
+ "T-0110": {
+  "id": "T-0110",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley click with no real issue raised, so general_feedback and other fit.",
+  "text": "I meant to click the happy face, not this one. Sorry about that."
+ },
+ "T-0111": {
+  "id": "T-0111",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A short misclick explanation fits general_feedback and other.",
+  "text": "oops, meant to click the other smiley"
+ },
+ "T-0112": {
+  "id": "T-0112",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long complaint about the edit-approval feedback process with no ask fits data_accuracy, other and near_request.",
+  "text": "i've been trying to correct some info on a few titles but it's really frustrating not knowing if my edits get approved or not. sometimes i see changes i made a while back but other times nothing happens and i'm left wondering if anyone even looks at them. it's a bit disheartening to put in the effort without any feedback."
+ },
+ "T-0113": {
+  "id": "T-0113",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a report option for spam reviews, which is moderation_and_ratings and a feature request, written in plain style.",
+  "text": "can we pls have an option to report reviews that are just spam or not helpful"
+ },
+ "T-0114": {
+  "id": "T-0114",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Mild complaint about login difficulty with no ask or clear failure; account_access/other/plain fits.",
+  "text": "I like the site, but logging in is a bit tricky for me"
+ },
+ "T-0115": {
+  "id": "T-0115",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks to be able to flag fake reviews, which is a moderation feature_request in casual style.",
+  "text": "can u pls let us flag fake reviews or reviews that arent helpful? its so annoying"
+ },
+ "T-0116": {
+  "id": "T-0116",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Short praise of AI summaries fits ai_content, other, and terse (three words).",
+  "text": "Love AI summaries"
+ },
+ "T-0117": {
+  "id": "T-0117",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about a wrong director credit with no ask, so data_accuracy and other; casual style fits.",
+  "text": "some of the info is wrong, like the director of that one movie"
+ },
+ "T-0118": {
+  "id": "T-0118",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area, plain style, type other.",
+  "text": "Overall I'm happy with IMDb, it's a great resource"
+ },
+ "T-0119": {
+  "id": "T-0119",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley click, fitting misclick style and general_feedback with type other.",
+  "text": "accidentally clicked the wrong smiley, my bad"
+ },
+ "T-0120": {
+  "id": "T-0120",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The report-review button does nothing, which is a failure in reporting reviews, so moderation_and_ratings with type bug.",
+  "text": "The report review button does nothing when I click it, no confirmation, no error, nothing."
+ },
+ "T-0121": {
+  "id": "T-0121",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about credit mistakes without saying what should change, fitting data_accuracy, other and near_request.",
+  "text": "still lots of mistakes in film credits, very frustrating"
+ },
+ "T-0122": {
+  "id": "T-0122",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two-word ask to allow more words fits review_requirements, feature_request and terse style.",
+  "text": "allow more words"
+ },
+ "T-0123": {
+  "id": "T-0123",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Portuguese text about being unable to access the account and an error each time fits account_access, bug and non_english.",
+  "text": "não consigo acessar minha conta, dá erro toda vez"
+ },
+ "T-0124": {
+  "id": "T-0124",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer explains they clicked the wrong smiley, which fits general_feedback, other and misclick.",
+  "text": "I believe I have clicked on the wrong smiley face, apologies for the inconvenience"
+ },
+ "T-0125": {
+  "id": "T-0125",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Angry, mildly profane complaint about the site freezing fits site_reliability, bug and profanity.",
+  "text": "damn site keeps freezing on me, what a piece of crap"
+ },
+ "T-0126": {
+  "id": "T-0126",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A single word 'slow' is terse, and the guide labels it other/unsure with a site_reliability topic being plausible.",
+  "text": "slow"
+ },
+ "T-0127": {
+  "id": "T-0127",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise that means the opposite, complaining about needing many clicks to find things; no ask or failure, so usability/other fits.",
+  "text": "great site, love how it takes 10 clicks to find anything"
+ },
+ "T-0128": {
+  "id": "T-0128",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks to add a documentary filter, which fits discovery, feature_request and plain.",
+  "text": "can you add a filter for documentaries only"
+ },
+ "T-0129": {
+  "id": "T-0129",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Only a film title, which fits general_feedback, other and bare_title.",
+  "text": "The Big Sleep"
+ },
+ "T-0130": {
+  "id": "T-0130",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion typed into the feedback box fits general_feedback, other and film_review.",
+  "text": "just watched the best movie ever, inception is so deep"
+ },
+ "T-0131": {
+  "id": "T-0131",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The long comment asks for a simpler password reset, which is an account_access feature request.",
+  "text": "I've been using IMDb for years and I love it, but I wish there was a way to reset my password without having to go through so many steps. it's a bit frustrating when i'm trying to get in quickly and it takes a few attempts to remember my security questions. maybe you could simplify the process? that'd be great"
+ },
+ "T-0132": {
+  "id": "T-0132",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It notes a wrong release year with no ask and includes a fictional example.com email, so data_accuracy, other, pii.",
+  "text": "Hi, Priya Nair here (priya.nair@example.com). Noticed the release year on my favourite show is off by one, no big deal, love the site!"
+ },
+ "T-0133": {
+  "id": "T-0133",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for AI summaries to be optional, which is an AI-content feature request in plain style.",
+  "text": "It would be great if AI-generated summaries could be optional, as sometimes they miss key plot points."
+ },
+ "T-0134": {
+  "id": "T-0134",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for an easier way to correct movie details, which fits data_accuracy (corrections process) and is a feature request.",
+  "text": "Please can you make it easier to correct mistakes in movie details?"
+ },
+ "T-0135": {
+  "id": "T-0135",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Three-word bare phrase naming a wanted change to summaries; terse ai_content feature request.",
+  "text": "More human summaries"
+ },
+ "T-0136": {
+  "id": "T-0136",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area fits general_feedback, other, plain.",
+  "text": "im happy with the site overall, thanks for all the hard work"
+ },
+ "T-0137": {
+  "id": "T-0137",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A vague two-word opinion with no area and no ask, so general_feedback and other fit.",
+  "text": "It's fine"
+ },
+ "T-0138": {
+  "id": "T-0138",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It complains about the Amazon account requirement without saying what should change, so account_access, other, near_request.",
+  "text": "Needing an Amazon account just to sign in to IMDb is annoying."
+ },
+ "T-0139": {
+  "id": "T-0139",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The character counter contradicts itself, which is a defect in the review form's limits, so review_requirements and bug.",
+  "text": "The review box says I'm under the minimum characters even though I typed well over it."
+ },
+ "T-0140": {
+  "id": "T-0140",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Angry, mild swearing, describes site crashing with no specific area; site_reliability bug fits.",
+  "text": "This site is crap, keeps crashing on me. What a bloody waste of time."
+ },
+ "T-0141": {
+  "id": "T-0141",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two-word terse description of a reload failure with unclear area; site_reliability bug.",
+  "text": "keeps reloading"
+ },
+ "T-0142": {
+  "id": "T-0142",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry comment with mild swearing about the site crashing fits site_reliability, bug, profanity.",
+  "text": "this bloody site keeps crashing on me, it's so damn frustrating"
+ },
+ "T-0143": {
+  "id": "T-0143",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a rambling general impression of over 60 words with no specific area or ask, so general_feedback, other, long.",
+  "text": "Honestly I've been on this site for ages and my feelings about it are mixed. A lot of the time it's the first place I go and it does the job, and I'm glad something like it exists. Other times the whole thing feels a bit tired and bloated, like it's trying to be ten things at once and none of them feel finished. I don't have one big complaint, it's more a general impression that the site has lost some of its charm. Still use it daily though."
+ },
+ "T-0144": {
+  "id": "T-0144",
+  "topic": "review_requirements",
+  "type": "feature_request",
+  "style": "multi_issue",
+  "note": null,
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a more flexible character limit and for fewer spoiler flags, both about review rules, so the topic and request type fit and there are two issues.",
+  "text": "I'm so frustrated with the review requirements! can we please have more flexibility with the character limit and not flag every review with a minor spoiler?"
+ },
+ "T-0145": {
+  "id": "T-0145",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is an angry, profane complaint about AI summaries with no ask, so ai_content, other, profanity.",
+  "text": "these ai review summaries are fucking useless, same bland shit for every movie and nothing like what people actually wrote"
+ },
+ "T-0146": {
+  "id": "T-0146",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a vague, lower-case complaint with a typo and no specific area, so general_feedback, other, casual_typos.",
+  "text": "ugh evrything about this site is annoying me lately, idk why i even bother opening it anymore"
+ },
+ "T-0147": {
+  "id": "T-0147",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is a film opinion typed into the feedback box, so general_feedback, other and film_review all fit.",
+  "text": "The cinematography in 'Blade Runner 2049' was truly breathtaking, a masterclass in visual storytelling"
+ },
+ "T-0148": {
+  "id": "T-0148",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise of the review guidelines clearly implies they are confusing, with no ask or failure, so topic and type fit.",
+  "text": "Wow, the review guidelines are super clear and not at all confusing"
+ },
+ "T-0149": {
+  "id": "T-0149",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is a film opinion of Parasite in the feedback box, so it fits general_feedback, other and film_review.",
+  "text": "i love 'Parasite', it very good film, very interesting story"
+ },
+ "T-0150": {
+  "id": "T-0150",
+  "topic": "general_feedback",
+  "type": "other",
+  "style": "profanity",
+  "note": null,
+  "verdict": "match",
+  "problems": [],
+  "reason": "A non-specific angry rant with swearing and no area or ask fits general_feedback and other.",
+  "text": "this whole site is a f**king disaster f**k imdb"
+ },
+ "T-0151": {
+  "id": "T-0151",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is lowercase, unpunctuated generic praise with no specific area, so it fits general_feedback, other and casual style.",
+  "text": "imdb is really good, thanks for all the info"
+ },
+ "T-0152": {
+  "id": "T-0152",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It describes freezing, slow loading and reloads that lose changes, which are bugs in a site-wide reliability issue, across several issues.",
+  "text": "i've been having issues with the site freezing when i try to edit my credits, and it's also really slow to load my title pages. sometimes it just reloads without saving my changes"
+ },
+ "T-0153": {
+  "id": "T-0153",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word ask to stop crew rating their own work fits moderation_and_ratings, feature_request, terse.",
+  "text": "Stop crew self-rating"
+ },
+ "T-0154": {
+  "id": "T-0154",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"cant login\" is a terse sign-in failure, so account_access and bug fit.",
+  "text": "cant login"
+ },
+ "T-0155": {
+  "id": "T-0155",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Mainly about ads and popups making things hard to find, plus other minor issues, with complaints only and no ask, so usability/other fits.",
+  "text": "im having trouble finding what i need with all the ads and popups, and the search is kinda weird too, and the filters are confusing"
+ },
+ "T-0156": {
+  "id": "T-0156",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic ask to raise the review character limit; it names the change wanted, so review_requirements and feature_request fit.",
+  "text": "oh please, by all means, make the review limit 10,000 characters. that would be so much better than 2000"
+ },
+ "T-0157": {
+  "id": "T-0157",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"All is well\" is a three-word generic statement with no specific area, so general_feedback, other and terse fit.",
+  "text": "All is well"
+ },
+ "T-0158": {
+  "id": "T-0158",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare ask to remove the Amazon login fits account_access and feature_request, and it is terse.",
+  "text": "Remove Amazon login"
+ },
+ "T-0159": {
+  "id": "T-0159",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A complaint about the password reset process with no ask fits account_access, other and near_request.",
+  "text": "I find the password reset process to be somewhat cumbersome"
+ },
+ "T-0160": {
+  "id": "T-0160",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Thanks for a data fix with a fictional example.com email fits data_accuracy, other and pii, and it has no failure or ask.",
+  "text": "hi, just wanted to say thanks for fixing the error on my favourite show's page - my email is jenexample@example.com if you need any more feedback from me"
+ },
+ "T-0161": {
+  "id": "T-0161",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"flag fake reviews\" is a terse bare ask naming a change about fake reviews and reporting, so moderation_and_ratings and feature_request fit.",
+  "text": "flag fake reviews"
+ },
+ "T-0162": {
+  "id": "T-0162",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Generic praise with typos and no specific area fits general_feedback/other.",
+  "text": "im really happy with the site overall, its been a great experiance so far"
+ },
+ "T-0163": {
+  "id": "T-0163",
+  "topic": "moderation_and_ratings",
+  "type": "other",
+  "style": "terse",
+  "note": null,
+  "verdict": "match",
+  "problems": [],
+  "reason": "A two-word complaint about fake reviews, with no ask or failure, fits moderation_and_ratings, other and terse.",
+  "text": "fake reviews"
+ },
+ "T-0164": {
+  "id": "T-0164",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaint about wrong info such as the release date, with no ask, in casual lowercase style with 'somethin'.",
+  "text": "sometimes the info is wrong, like the release date or somethin"
+ },
+ "T-0165": {
+  "id": "T-0165",
+  "topic": "general_feedback",
+  "type": "other",
+  "style": "plain",
+  "note": null,
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area fits general_feedback, other and plain.",
+  "text": "overall im happy with the site"
+ },
+ "T-0166": {
+  "id": "T-0166",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Mostly about the character limit and guidelines on the review form, with no failure and no concrete ask, and it raises a couple of issues.",
+  "text": "I have found the review submission process to be generally satisfactory, although I do think the character limit can be restrictive at times and the guidelines could be clearer."
+ },
+ "T-0167": {
+  "id": "T-0167",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area.",
+  "text": "Everything is great, thanks for all your hard work!"
+ },
+ "T-0168": {
+  "id": "T-0168",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaint about a wrong cast list with no ask; fits data_accuracy and other.",
+  "text": "some of the info is wrong, like the cast list for that new movie"
+ },
+ "T-0169": {
+  "id": "T-0169",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Short praise of moderators fits moderation_and_ratings, other and terse.",
+  "text": "good mods"
+ },
+ "T-0170": {
+  "id": "T-0170",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Short general praise.",
+  "text": "imdb is great"
+ },
+ "T-0171": {
+  "id": "T-0171",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for more ways to report fake reviews, which names the change wanted, and also mentions ignored reports.",
+  "text": "can we have more options to report fake reviews? its getting really bad, also sometimes my reports are ignored and thats frustratin"
+ },
+ "T-0172": {
+  "id": "T-0172",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The long comment describes the review box counter malfunctioning, so review_requirements, bug, long.",
+  "text": "I'm already annoyed with this site today and the review box made it worse. I typed a proper review, way past the minimum, and the counter still says I need more characters, so the submit button stays greyed out. Then when I added more, the counter jumped around and showed I was over the limit when I clearly wasn't. I had to copy and paste the whole thing three times before it would let me post. It's a mess."
+ },
+ "T-0173": {
+  "id": "T-0173",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaint about being unable to change email (account_access), phrased as a question with no ask, so other with near_request; casual typos fit.",
+  "text": "cant change my email adress its very annoying, why is it so dificult?"
+ },
+ "T-0174": {
+  "id": "T-0174",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A casual, typo-laden request for more features with no specific area fits general_feedback/feature_request.",
+  "text": "can we have more features pls?? makes browsing more fun"
+ },
+ "T-0175": {
+  "id": "T-0175",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a way to verify info accuracy (data_accuracy, feature request) with mild swearing ('damn', 'bloody') that fits profanity.",
+  "text": "damn it, can we pls have a way to verify the accuracy of the info on here? its a bloody mess sometimes, people putting in wrong info and nobody bothers to correct it"
+ },
+ "T-0176": {
+  "id": "T-0176",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Portuguese text about being unable to access the account due to password errors fits account_access, bug, non_english.",
+  "text": "não consigo acessar minha conta, sempre dá erro de senha, já tentei várias vezes"
+ },
+ "T-0177": {
+  "id": "T-0177",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for upvoting of corrections, which is about the corrections process (data_accuracy), and the casual typos fit.",
+  "text": "hey im so glad imdb has a corrections system! i found a mistake in a title's release date and was able to report it. it would be even awsome if there was a way to upvote corrections so the most accurate ones get seen first"
+ },
+ "T-0178": {
+  "id": "T-0178",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'too long' is a two-word complaint about a review length limit, with no ask, so terse, other and near_request fit.",
+  "text": "too long"
+ },
+ "T-0179": {
+  "id": "T-0179",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcasm implying the site is unreliable, with no ask, fits site_reliability/other.",
+  "text": "oh wow, im so impressed that the site sometimes works okay"
+ },
+ "T-0180": {
+  "id": "T-0180",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a new field on the review form, which fits review_requirements and feature_request in plain style.",
+  "text": "it would be great if the review form had a field to rate the spoiler level of a review"
+ },
+ "T-0181": {
+  "id": "T-0181",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The site reloading when rating a title is a clear failure; the area is arguably rating, but site_reliability is acceptable, with a bug type and a plain style.",
+  "text": "site keeps reloading when i try to rate a title"
+ },
+ "T-0182": {
+  "id": "T-0182",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a film opinion typed into the feedback box, which is general_feedback, other and film_review.",
+  "text": "just saw the new dune and it was amazing"
+ },
+ "T-0183": {
+  "id": "T-0183",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion typed into the feedback box, correctly general_feedback, other, film_review.",
+  "text": "I just watched 'The Shawshank Redemption' and it's still one of my all-time favorites! The story is so inspiring."
+ },
+ "T-0184": {
+  "id": "T-0184",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long comment of about 75 words giving a mixed view of AI summaries with no failure and no ask, so ai_content and other fit.",
+  "text": "I have been using IMDb for a while now, and I must say that the introduction of AI-generated review summaries is quite an interesting development. While I appreciate the effort to provide a quick overview of a film's reception, I sometimes find the summaries to be a bit too simplistic or not entirely accurate. Nonetheless, it's a step in the right direction, and I'm curious to see how this feature will evolve over time."
+ },
+ "T-0185": {
+  "id": "T-0185",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer explains they pressed the wrong smiley and raises no real issue, so it fits the misclick style and general_feedback.",
+  "text": "oops, i think i clicked the wrong smiley face! meant to give it a thumbs up"
+ },
+ "T-0186": {
+  "id": "T-0186",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Over 60 words of complaint about discovery features (filters, recommendations, where to watch) with no ask, so discovery, other and long fit.",
+  "text": "I'm getting really frustrated with the discovery section on IMDb. It's like they don't even care about making it easy for users to find new titles. The filters are clunky, the recommendations are hit or miss, and don't even get me started on the 'where to watch' section. It's a mess, plain and simple. I've been using this site for years and it's just getting worse."
+ },
+ "T-0187": {
+  "id": "T-0187",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A two-word vague complaint with no specific area fits general_feedback, other and terse.",
+  "text": "not helpful"
+ },
+ "T-0188": {
+  "id": "T-0188",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a vague complaint with no specific area or ask, in casual lowercase style.",
+  "text": "im done with this site its so annoying now"
+ },
+ "T-0189": {
+  "id": "T-0189",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion about The Matrix typed into the feedback box fits general_feedback, other and film_review.",
+  "text": "I recently watched 'The Matrix' and was impressed by the innovative special effects and thought-provoking storyline. The acting was also superb, particularly Keanu Reeves' performance."
+ },
+ "T-0190": {
+  "id": "T-0190",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Three words criticising fake reviews with no ask fit moderation_and_ratings, other, terse and near_request.",
+  "text": "fake reviews bad"
+ },
+ "T-0191": {
+  "id": "T-0191",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a complaint about recommendations with no ask, which fits discovery, other and near_request.",
+  "text": "The recommendations are not very good, I am disappointed"
+ },
+ "T-0192": {
+  "id": "T-0192",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Portuguese text describing the submit button hidden behind an ad on mobile, which is a usability failure and fits the bug type.",
+  "text": "No celular o botão de enviar fica escondido atrás do anúncio e não consigo tocar nele, então não consigo terminar o formulário."
+ },
+ "T-0193": {
+  "id": "T-0193",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about the review character limit without asking for a change, so review_requirements, other and near_request all fit.",
+  "text": "The character limit for reviews is too restrictive for detailed analysis"
+ },
+ "T-0194": {
+  "id": "T-0194",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry, mildly profane general complaint with no specific area and no ask fits general_feedback/other.",
+  "text": "this whole site is a bloody disaster, utterly unusable crap"
+ },
+ "T-0195": {
+  "id": "T-0195",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Wishes for a production company filter, which is a discovery feature request.",
+  "text": "I wish there was a way to filter by production company"
+ },
+ "T-0196": {
+  "id": "T-0196",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare phrase asking for more accurate info fits data_accuracy, feature_request and terse.",
+  "text": "More accurate info"
+ },
+ "T-0197": {
+  "id": "T-0197",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare phrase asking for better search fits discovery, feature_request and terse.",
+  "text": "better search"
+ },
+ "T-0198": {
+  "id": "T-0198",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A short complaint about navigation with no ask fits usability and other.",
+  "text": "hard to navigate"
+ },
+ "T-0199": {
+  "id": "T-0199",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long complaint about abusive reviews with only a vague wish that names no specific change fits moderation_and_ratings/other with the near_request note.",
+  "text": "i have seen alot of mean and insulting reviews on imdb its really frustrating that we cant do anything about it i wish there was a way to stop this kind of behaviour but i dont know how to make it happen its just very annoying and i feel like its not fair to the people being attacked like this"
+ },
+ "T-0200": {
+  "id": "T-0200",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Casual request for bigger text on forms, which is a usability ask in a casual typo style.",
+  "text": "can we pls make the text bigger on the forms? its really hard to read"
+ },
+ "T-0201": {
+  "id": "T-0201",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Describes a crash when saving, a clear failure with no single clear area, so site_reliability and bug fit.",
+  "text": "The site crashed when I tried to save my review."
+ },
+ "T-0202": {
+  "id": "T-0202",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A plain complaint about a cluttered layout with no ask or failure, so usability and other fit.",
+  "text": "the layout is really cluttered and hard to navigate"
+ },
+ "T-0203": {
+  "id": "T-0203",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'stop ai reviews' is a three-word demand to stop an AI feature, so it fits ai_content, feature_request and terse.",
+  "text": "stop ai reviews"
+ },
+ "T-0204": {
+  "id": "T-0204",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise that complains about a wrong release date fits data_accuracy, and it only complains without asking for anything, so other is right.",
+  "text": "wow, so impressed that the release date is still wrong after all these years"
+ },
+ "T-0205": {
+  "id": "T-0205",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An opinion of a film typed into the feedback box fits general_feedback, other and film_review.",
+  "text": "i just saw the new dune film and it was amazing, great adaptation"
+ },
+ "T-0206": {
+  "id": "T-0206",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The main issue is review length and formatting limits, which is review_requirements, and the 'I wish' ask makes it a feature_request. The submit-button remark is a minor second issue, so multi_issue fits.",
+  "text": "I wish you could write longer reviews and have more options for formatting, like bold text. Also, it's hard to find the submit button sometimes."
+ },
+ "T-0207": {
+  "id": "T-0207",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'fix movie descriptions' names what should change, about wrong descriptions, in three words, so it fits data_accuracy, feature_request and terse.",
+  "text": "fix movie descriptions"
+ },
+ "T-0208": {
+  "id": "T-0208",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'Too short' is two words complaining about a review length rule, with no ask, so review_requirements, other and terse fit.",
+  "text": "Too short"
+ },
+ "T-0209": {
+  "id": "T-0209",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Includes a fictional name and example.com email, and describes a Save button blocked by an ad bar on mobile, which fits usability and bug.",
+  "text": "Marcus Hale here, marcus.hale@example.com. On my phone the Save button on the profile edit page sits under the ad bar and doesn't respond when I tap it, so my changes never go through."
+ },
+ "T-0210": {
+  "id": "T-0210",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long, rambling complaint about unclear review rules and length, with no ask, fits review_requirements and other.",
+  "text": "I'm not sure about the rules for writing reviews. Sometimes I try to write one but I'm not sure if it's the right length or if I've included too many spoilers. I've seen some reviews that seem really short or really long and I'm not sure what's allowed. The guidelines aren't very clear to me. It's all a bit confusing."
+ },
+ "T-0211": {
+  "id": "T-0211",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'site keeps reloading' is a three-word failure of the whole site, so site_reliability, bug and terse fit.",
+  "text": "site keeps reloading"
+ },
+ "T-0212": {
+  "id": "T-0212",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A sarcastic comment about the review character limit that asks for longer reviews, which is a feature request on review requirements.",
+  "text": "oh great, another brilliant idea to limit reviews to 500 chars, how about making them longer?"
+ },
+ "T-0213": {
+  "id": "T-0213",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area, a plain single-issue comment.",
+  "text": "imdb is very useful, thanks for the good work"
+ },
+ "T-0214": {
+  "id": "T-0214",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Wrong credits and descriptions fit data_accuracy, with no ask or failure, so type other fits.",
+  "text": "i've noticed a few errors in the credits for some older films, and the descriptions sometimes don't match what's on the actual release, can be confusing"
+ },
+ "T-0215": {
+  "id": "T-0215",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Lowercase with typos, about AI summaries, a complaint with no ask, so near_request fits.",
+  "text": "ai summaries arent bad but they dont catch everyting, sometimes they miss important plot points or misinterpret the tone"
+ },
+ "T-0216": {
+  "id": "T-0216",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry, swearing complaint about the Amazon account requirement, phrased as a question with no ask, so account_access and other fit.",
+  "text": "Why the hell do I need an Amazon account just to write one damn review. This is bloody ridiculous."
+ },
+ "T-0217": {
+  "id": "T-0217",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two-word general positive remark, terse and other.",
+  "text": "all good"
+ },
+ "T-0218": {
+  "id": "T-0218",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley click, with no real issue raised.",
+  "text": "i clicked the wrong smiley, sorry about that"
+ },
+ "T-0219": {
+  "id": "T-0219",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Several complaints about review length and guidelines with no ask or failure, so review_requirements, other and multi_issue fit.",
+  "text": "Another rule I never knew about. The minimum length is silly, the guidelines are a wall of text nobody reads, and I'm tired of finding out what I can't write after I've already written it."
+ },
+ "T-0220": {
+  "id": "T-0220",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about fake reviews and unclear takedowns with no ask, so moderation, other and near_request fit.",
+  "text": "i dont like that some reviews are clearly fake or from people who havent even seen the film, and its not always clear why some get taken down and others dont"
+ },
+ "T-0221": {
+  "id": "T-0221",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Long rambling comment describing reloads that stop rating and reviewing, so site_reliability and bug fit.",
+  "text": "I've been using imdb for years but lately it's been really frustrating. Every time I try to rate a movie or write a review, the page just reloads and nothing happens. I've tried different browsers and even my phone, but it's the same. I'm not very good with computers, so I don't know what's going on. It just doesn't work like it used to and it's really annoying me."
+ },
+ "T-0222": {
+  "id": "T-0222",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Only a film title, so bare_title and general_feedback fit.",
+  "text": "Pulp Fiction"
+ },
+ "T-0223": {
+  "id": "T-0223",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion typed into the feedback box, correctly labelled general_feedback and other.",
+  "text": "this movie was so boring i fell asleep halfway through it was so slow and the acting was terrible dont waste your time"
+ },
+ "T-0224": {
+  "id": "T-0224",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A plain comment about AI summaries that praises them and notes a flaw without asking for anything.",
+  "text": "The AI-generated summaries are quite good, but sometimes they miss key plot points."
+ },
+ "T-0225": {
+  "id": "T-0225",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Crashes, slowness and failed saves are failures, mostly site-wide, and the comment has several issues, so site_reliability, bug and multi_issue all fit.",
+  "text": "The site keeps crashing on me and when it doesn't, the search function is super slow. also, my reviews sometimes don't save properly. can you fix this already?"
+ },
+ "T-0226": {
+  "id": "T-0226",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion about The Matrix with no feedback on the site, so general_feedback, other and film_review fit.",
+  "text": "i loved the matrix it was so good the special effects were amazing and the story was so interesting"
+ },
+ "T-0227": {
+  "id": "T-0227",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A vague, lower-case opinion with no specific area and no ask.",
+  "text": "imdb is ok i guess, could be better"
+ },
+ "T-0228": {
+  "id": "T-0228",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Several moderation and rating-integrity complaints with no explicit ask, so the type is other and multi_issue fits.",
+  "text": "i think some people are really mean in their reviews and it makes me not want to write one. also, i saw a review that was just spam and it was still there after i reported it. and sometimes the ratings seem weird, like they're not real"
+ },
+ "T-0229": {
+  "id": "T-0229",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A clear request for dark mode that doesn't fit a more specific topic, so general_feedback and feature_request fit.",
+  "text": "add a dark mode please, it would be so much easier on the eyes"
+ },
+ "T-0230": {
+  "id": "T-0230",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for ways to report reviews and for rejection explanations, both moderation requests, and the style is lower-case and unpunctuated.",
+  "text": "can you please make it so we can report reviews that are just a personal attack on the cast or crew? it would be great if you could also give more feedback when a review is rejected, like why it was rejected and what we can do to improve it"
+ },
+ "T-0231": {
+  "id": "T-0231",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Just a film title.",
+  "text": "the matrix"
+ },
+ "T-0232": {
+  "id": "T-0232",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A two-word praise of recommendations, so discovery, other and terse fit.",
+  "text": "good recs"
+ },
+ "T-0233": {
+  "id": "T-0233",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A plain report of the site freezing during review editing, which is a reliability bug.",
+  "text": "Site freezes when I'm editing a review, really frustrating"
+ },
+ "T-0234": {
+  "id": "T-0234",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse complaint about too few recommendations, with no ask and no failure, fits discovery/other with near_request.",
+  "text": "not enough recs"
+ },
+ "T-0235": {
+  "id": "T-0235",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word complaint about AI summaries that asks for no change, so it fits terse, near_request and other.",
+  "text": "AI summaries misleading."
+ },
+ "T-0236": {
+  "id": "T-0236",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A clear request for a copy-link button on title pages. It is lower case with no typos, but the casual style is acceptable.",
+  "text": "can we get a 'copy link' button on title pages? would be super helpful"
+ },
+ "T-0237": {
+  "id": "T-0237",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"keeps crashing\" is a terse site-wide crash bug.",
+  "text": "keeps crashing"
+ },
+ "T-0238": {
+  "id": "T-0238",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It complains that review limits are too strict without asking for a change, which fits review_requirements/other with near_request.",
+  "text": "review limits are too strict"
+ },
+ "T-0239": {
+  "id": "T-0239",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse report of a page not loading is a site_reliability bug.",
+  "text": "page not loading"
+ },
+ "T-0240": {
+  "id": "T-0240",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Italian praise of IMDb as useful for film fans is general feedback, not English, and carries no ask.",
+  "text": "IMDb è un sito molto utile per gli appassionati di cinema."
+ },
+ "T-0241": {
+  "id": "T-0241",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The counter says the length is enough yet the form rejects the review, which is a contradiction and a bug, and the swearing is present.",
+  "text": "Your damned character counter says I have written enough, yet the bloody form still refuses to accept my review. Utterly useless, I say."
+ },
+ "T-0242": {
+  "id": "T-0242",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks to be able to report users who post fake reviews, which fits moderation_and_ratings/feature_request in a casual style.",
+  "text": "can we plz report users who post fake reviews? its gettin out of hand"
+ },
+ "T-0243": {
+  "id": "T-0243",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Spanish complaint that the writer can't find what they want, with no ask, fits discovery, other and near_request.",
+  "text": "esto es un desastre, no puedo encontrar nada que quiero"
+ },
+ "T-0244": {
+  "id": "T-0244",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word request to remove AI summaries fits ai_content, feature_request and terse.",
+  "text": "remove ai summaries"
+ },
+ "T-0245": {
+  "id": "T-0245",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A layout complaint with no ask fits usability and other.",
+  "text": "i dont like the new layout, its too cluttered"
+ },
+ "T-0246": {
+  "id": "T-0246",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Wrong search results are a discovery bug.",
+  "text": "search results are completely wrong sometimes"
+ },
+ "T-0247": {
+  "id": "T-0247",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Praise for the review guidelines fits review_requirements and other.",
+  "text": "I appreciate the guidelines for writing reviews"
+ },
+ "T-0248": {
+  "id": "T-0248",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Long rambling complaint about general slowness with no ask or task-stopping failure, which fits site_reliability, other and near_request.",
+  "text": "I am not very good with computers so maybe it is me, but this website feels very slow every time I come to it. Pages take a long time to appear and I sit there waiting and wondering if I pressed the right thing. My grandson says his phone is quicker with other sites, so I do not think it is my internet. I do like looking up the old films and the actors, and it is a pity that I always have to wait so long just to see a page. Other websites I use do not make me wait like this. I just wanted to say how it feels to me."
+ },
+ "T-0249": {
+  "id": "T-0249",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry navigation complaint with mild swearing and no ask fits usability, other and profanity.",
+  "text": "this damn site is a nightmare to navigate, what a bloody mess"
+ },
+ "T-0250": {
+  "id": "T-0250",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A short ask for better recommendations fits discovery and feature_request.",
+  "text": "better recs pls"
+ },
+ "T-0251": {
+  "id": "T-0251",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The form says the review is too short despite being over the minimum, so the product contradicts itself. That is a bug in review_requirements.",
+  "text": "The review box says my review is too short even though it is well over the minimum."
+ },
+ "T-0252": {
+  "id": "T-0252",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Several usability requests (easier edit button, fewer ads, back button) in non-native phrasing, with usability as the main topic and feature_request as the type.",
+  "text": "Please make the edit button more easy to find, I look for it long time. Also there is too many ads in the page, please remove some. And add one back button on the phone, is confusing."
+ },
+ "T-0253": {
+  "id": "T-0253",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion typed into the feedback box, correctly general_feedback/other with film_review style.",
+  "text": "The Shawshank Redemption is a great movie, the story is so inspiring and the actors are very good."
+ },
+ "T-0254": {
+  "id": "T-0254",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley click with no real issue raised, so general_feedback/other/misclick fits.",
+  "text": "I think I clicked the wrong smiley face, I meant to click the happy one."
+ },
+ "T-0255": {
+  "id": "T-0255",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area, plain style, and no failure or ask.",
+  "text": "im happy with the site, its really helpful"
+ },
+ "T-0256": {
+  "id": "T-0256",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a too-short warning on the review form, which is a review_requirements feature request in casual style.",
+  "text": "can we have a warning if our review is too short?"
+ },
+ "T-0257": {
+  "id": "T-0257",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for better 'more like this' recommendations, which is discovery and a feature request, written casually.",
+  "text": "it would be cool if the 'more like this' recs were better"
+ },
+ "T-0258": {
+  "id": "T-0258",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Three-word complaint about review rules with no failure and no ask, so topic review_requirements, type other and terse style all fit.",
+  "text": "Rules rather strict"
+ },
+ "T-0259": {
+  "id": "T-0259",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A usability complaint about a confusing layout that criticises without asking for a change, so other with near_request fits.",
+  "text": "The layout is a bit confusing, I had trouble finding what I was looking for."
+ },
+ "T-0260": {
+  "id": "T-0260",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion about Star Wars effects, general_feedback/other/film_review.",
+  "text": "i loved the new star wars movie, the special effects were insane"
+ },
+ "T-0261": {
+  "id": "T-0261",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A film opinion about Titanic, fits general_feedback/other/film_review.",
+  "text": "i love the movie titanic, its so romantic and sad"
+ },
+ "T-0262": {
+  "id": "T-0262",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It combines slowness, failed saves and slow loading, which is site-wide reliability and a bug, and it has several issues.",
+  "text": "site's been really slow today, my ratings wont save and it takes ages to load"
+ },
+ "T-0263": {
+  "id": "T-0263",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word bare phrase asking for faster credit corrections, which fits data_accuracy, feature_request and terse.",
+  "text": "Faster credit corrections"
+ },
+ "T-0264": {
+  "id": "T-0264",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse complaint about a confusing interface with no ask, so usability, other and near_request all fit.",
+  "text": "confusing interface"
+ },
+ "T-0265": {
+  "id": "T-0265",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a way to verify industry credits, which is a data accuracy feature request in plain style.",
+  "text": "please allow users to verify their industry credits"
+ },
+ "T-0266": {
+  "id": "T-0266",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse report of random page reloads, which is a site-wide reliability bug.",
+  "text": "page reloads randomly"
+ },
+ "T-0267": {
+  "id": "T-0267",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Reported reviews still visible is a failure of the reporting/moderation process, so moderation_and_ratings with bug fits a plain single-issue comment.",
+  "text": "I have noticed that some reviews I reported for violating the guidelines are still visible."
+ },
+ "T-0268": {
+  "id": "T-0268",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The main issue is site flakiness, with ads as a side point; it only wonders about instability and asks for nothing, so 'other' fits and the multi_issue style holds.",
+  "text": "Is the server ok or what? The site seems flaky today, not sure if it's just me. Whatever. Also the ads are everywhere, but mostly I just wonder if it's always this unstable."
+ },
+ "T-0269": {
+  "id": "T-0269",
+  "verdict": "mismatch",
+  "problems": [
+   "type"
+  ],
+  "reason": "The ask to 'add more new things' and 'more new ideas' names no specific change, and the guide treats vague asks as 'other', not feature_request.",
+  "text": "Hello IMDb team. I use your website a lot and I am very happy with it, it helps me every week to choose what to watch with my family. English is not my first language so sorry for mistakes. My wish is simple: please keep making the site more modern and add more new things for the users, many new ideas, so it is even more good for everybody. Thank you very much for your work and good luck to you."
+ },
+ "T-0270": {
+  "id": "T-0270",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A one-word generic praise, which fits general_feedback, other and terse.",
+  "text": "cool"
+ },
+ "T-0271": {
+  "id": "T-0271",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It complains about the AI summary feeling robotic with no ask, so ai_content, other and near_request fit.",
+  "text": "not sure about the ai summary thingy, feels kinda robotic"
+ },
+ "T-0272": {
+  "id": "T-0272",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The main thread is usability (ease of use, small font, ads) and it opens with a request, so the multi_issue style and feature_request type fit.",
+  "text": "can you make the search function easier to use? also, the font is a bit too small on my screen and i get confused with all the ads"
+ },
+ "T-0273": {
+  "id": "T-0273",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for more accurate release dates (data_accuracy), framed as a wish for something different, so feature_request; plain style fits.",
+  "text": "It would be good to have more accurate information about movie release dates"
+ },
+ "T-0274": {
+  "id": "T-0274",
+  "verdict": "mismatch",
+  "problems": [
+   "style"
+  ],
+  "reason": "Topic (site_reliability) and type (other, since the slowness is tiresome but doesn't stop a task) fit, but the comment raises only one issue, general slowness, repeated for the site and the app, so it doesn't read as multi_issue.",
+  "text": "The site seems very slow to me lately, much slower than it used to be. It's worse in the evenings. The phone app is slow as well, I just find it a bit tiresome to use."
+ },
+ "T-0275": {
+  "id": "T-0275",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a longer review character limit, which is review_requirements and a feature request, in plain style.",
+  "text": "can we have a longer character limit for reviews? 500 is too short"
+ },
+ "T-0276": {
+  "id": "T-0276",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Page repeatedly reloading while rating is a failure not clearly tied to another area; site_reliability bug fits.",
+  "text": "I was trying to rate 'The Matrix' and the page kept reloading."
+ },
+ "T-0277": {
+  "id": "T-0277",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley click, which is a misclick style under general_feedback with type other.",
+  "text": "oops, i think i clicked the wrong smiley face"
+ },
+ "T-0278": {
+  "id": "T-0278",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'all good' is a two-word, no-area comment; general_feedback, other, terse fit.",
+  "text": "all good"
+ },
+ "T-0279": {
+  "id": "T-0279",
+  "verdict": "match",
+  "problems": [],
+  "reason": "'fine' is a single-word, non-specific comment; general_feedback, other, terse fit.",
+  "text": "fine"
+ },
+ "T-0280": {
+  "id": "T-0280",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Spanish comment asking for more genre and year filters, which is discovery and a feature request; non_english fits.",
+  "text": "Sería genial tener más filtros para buscar películas por género y año"
+ },
+ "T-0281": {
+  "id": "T-0281",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An opinion on a film typed into the box, which is general_feedback, other, film_review.",
+  "text": "i just saw the new star wars movie and it was very good"
+ },
+ "T-0282": {
+  "id": "T-0282",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Portuguese comment saying there are many fake reviews and someone should do something; a vague ask with no named change is other, and the topic is moderation.",
+  "text": "há muitas avaliações falsas, alguém deveria fazer algo a respeito"
+ },
+ "T-0283": {
+  "id": "T-0283",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Generic praise with no specific area, so general_feedback, other and plain all fit.",
+  "text": "I love using this site, it's so much fun!"
+ },
+ "T-0284": {
+  "id": "T-0284",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry complaint with mild swearing ('bloody') and no specific area or clear failure, so general_feedback, other and profanity are acceptable.",
+  "text": "this site is a bloody nightmare, can't even rate a movie right"
+ },
+ "T-0285": {
+  "id": "T-0285",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaints about people rating unseen films and spammy or mean reviews, with no ask or failure, are moderation and other, and there are two issues.",
+  "text": "people rating stuff they havent seen is annoying, and some reviews are just spammy or mean"
+ },
+ "T-0286": {
+  "id": "T-0286",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word complaint about fake reviews with no failure and no ask fits moderation_and_ratings, other, terse.",
+  "text": "Fake reviews everywhere."
+ },
+ "T-0287": {
+  "id": "T-0287",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A layout complaint (clutter) with no ask and no failure, so usability, other and plain fit.",
+  "text": "The interface is a bit cluttered, but it works."
+ },
+ "T-0288": {
+  "id": "T-0288",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A producer wanting control over their team's reviews relates to cast/crew and review moderation, it is a request, and it includes a fictional email.",
+  "text": "As a producer, I'd like more control over my team's reviews. Contact me at jsmith@silver-screen.com to discuss"
+ },
+ "T-0289": {
+  "id": "T-0289",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is only a film title, so general_feedback, other and bare_title fit.",
+  "text": "Eagle vs Shark"
+ },
+ "T-0290": {
+  "id": "T-0290",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A date correction that failed to save is a bug in the corrections process, written in casual typo style.",
+  "text": "i tried to correct the release date for the new marvel movie but it didnt save, can u fix it"
+ },
+ "T-0291": {
+  "id": "T-0291",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The character counter contradicts the typed text and blocks submission, which is a review-form bug, and the text is long and rambling.",
+  "text": "ok so i wrote a proper review, like several paragraphs, and the box keeps saying i havent reached the minimum number of characters. the counter is stuck on something tiny even though the text is clearly there. i deleted half of it and pasted it back, tried again, same message and the submit button stays greyed out. i already wasted ages on this and honestly i am fed up. the form is not counting what i typed."
+ },
+ "T-0292": {
+  "id": "T-0292",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare request to raise the review limit fits review_requirements and feature_request, and it is under three words.",
+  "text": "Raise review limit"
+ },
+ "T-0293": {
+  "id": "T-0293",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General statement with no specific area and no failure or ask fits general_feedback/other/plain.",
+  "text": "The site is fine, I don't have any complaints"
+ },
+ "T-0294": {
+  "id": "T-0294",
+  "verdict": "mismatch",
+  "problems": [
+   "topic"
+  ],
+  "reason": "A rating not showing after being submitted is a save or display failure, not a moderation or rating-integrity matter, so site_reliability fits better.",
+  "text": "I rated a film but my rating is not showing on the page."
+ },
+ "T-0295": {
+  "id": "T-0295",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Explains a wrong smiley press and raises no real issue, so general_feedback/other/misclick fits.",
+  "text": "oops, i think i accidentally clicked the wrong smiley face, meant to give you a thumbs up not a thumbs down, sorry about that!"
+ },
+ "T-0296": {
+  "id": "T-0296",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It complains about the Amazon login requirement with no ask, in lowercase casual style, so account_access, other fits.",
+  "text": "still dont get why imdb makes me use an amazon login for everything"
+ },
+ "T-0297": {
+  "id": "T-0297",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word explicit ask about sign-in fits account_access/feature_request/terse.",
+  "text": "Allow guest login"
+ },
+ "T-0298": {
+  "id": "T-0298",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An opinion of a film and its actor typed into the box fits general_feedback/other/film_review.",
+  "text": "The movie was very good, I like the actor's performance"
+ },
+ "T-0299": {
+  "id": "T-0299",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Search returning incorrect results is a discovery bug and the comment is a clear plain sentence.",
+  "text": "The search results are not showing the correct information for some titles"
+ },
+ "T-0300": {
+  "id": "T-0300",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A navigation complaint with no specific change asked for fits usability/other/plain.",
+  "text": "The navigation could be improved, it is sometimes unclear where to find certain information"
+ },
+ "T-0301": {
+  "id": "T-0301",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for more recommendations and includes a clearly fictional example.com email, so discovery/feature_request/pii fits.",
+  "text": "can we get more recs like my fav shows? mine is emily at example.com"
+ },
+ "T-0302": {
+  "id": "T-0302",
+  "topic": "usability",
+  "type": "feature_request",
+  "style": "multi_issue",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaints about adverts and layout are both usability issues, and 'fix it' is a vague ask; borderline, but it plausibly fits as a multi-issue comment.",
+  "text": "the adverts are really annoying and the layout is a mess, fix it"
+ },
+ "T-0303": {
+  "id": "T-0303",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"site's slow\" is a terse complaint about the whole site with no ask, so site_reliability and other fit, and near_request is satisfied.",
+  "text": "site's slow"
+ },
+ "T-0304": {
+  "id": "T-0304",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area (finding old films is only a passing mention), so general_feedback and other fit in a plain style.",
+  "text": "I think the website is very good, I like using it to find old films."
+ },
+ "T-0305": {
+  "id": "T-0305",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Names the wanted change (shorter reviews allowed) as a bare phrase, so it is a feature_request about review limits in terse form.",
+  "text": "Shorter reviews allowed?"
+ },
+ "T-0306": {
+  "id": "T-0306",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise about credits that still haven't been corrected is a data_accuracy issue, and the uncorrected error is a defect, so bug fits.",
+  "text": "Wow, I'm impressed that the credits for 'Eternal Sunshine' still haven't been corrected after all these years, great job!"
+ },
+ "T-0307": {
+  "id": "T-0307",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"wrong dates\" is two words and names wrong data, which is a data_accuracy bug.",
+  "text": "wrong dates"
+ },
+ "T-0308": {
+  "id": "T-0308",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare phrase naming a wanted change, three words or fewer, with no specific area.",
+  "text": "more emojis"
+ },
+ "T-0309": {
+  "id": "T-0309",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A complaint about rating accuracy fits moderation_and_ratings (rating integrity) with type other, asks for nothing, and is casual with typos.",
+  "text": "i dont think the review ratings are very acurate alot of the time, its really frustrating"
+ },
+ "T-0310": {
+  "id": "T-0310",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"no ai summary\" is a bare phrase naming what the writer wants, which is an ai_content feature_request, and it is terse.",
+  "text": "no ai summary"
+ },
+ "T-0311": {
+  "id": "T-0311",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A login failure where a correct password is rejected is an account_access bug, written casually with typos.",
+  "text": "cant login, says my password is wrong but it isnt"
+ },
+ "T-0312": {
+  "id": "T-0312",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It complains about being unable to sort the filmography by date, which is a usability issue, and it states no ask and no failure, so other with near_request fits.",
+  "text": "its really annoying that i cant sort my filmography by date"
+ },
+ "T-0313": {
+  "id": "T-0313",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise about page info being accurate implies wrong data; topic data_accuracy, no ask or failure, so other fits.",
+  "text": "oh wow, the info on this page is totally accurate and up to date"
+ },
+ "T-0314": {
+  "id": "T-0314",
+  "topic": "general_feedback",
+  "type": "other",
+  "style": "terse",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare 'ok' is non-specific general feedback with no failure or ask.",
+  "text": "ok"
+ },
+ "T-0315": {
+  "id": "T-0315",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The comment is mostly about discovery features, with praise and a mild complaint, no failure and no ask.",
+  "text": "i love the discover page, it usually shows me stuff i like, and the watchlist is super helpful, but sometimes the reccomendations are a bit off, still great tho"
+ },
+ "T-0316": {
+  "id": "T-0316",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Vague general complaint with no specific area and no ask; general_feedback/other/plain fits.",
+  "text": "The site is generally okay but can be quite frustrating to use."
+ },
+ "T-0317": {
+  "id": "T-0317",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks to make the edit button easier to find, which is a usability feature request in casual style.",
+  "text": "can you please make it easier to find the edit button on title pages? i always have to search for it"
+ },
+ "T-0318": {
+  "id": "T-0318",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a higher character limit, in casual typo style, on the review form's limits.",
+  "text": "cant fit whole review in, plz raise char limit"
+ },
+ "T-0319": {
+  "id": "T-0319",
+  "topic": "account_access",
+  "type": "other",
+  "style": "non_english",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A French complaint about the Amazon sign-in requirement with no ask, which is account_access and other.",
+  "text": "Je suis frustré par la nécessité de me connecter avec Amazon pour accéder à mon compte IMDb."
+ },
+ "T-0320": {
+  "id": "T-0320",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks to allow one-word reviews, a review_requirements feature request in casual lowercase style.",
+  "text": "just let me post a one word review already"
+ },
+ "T-0321": {
+  "id": "T-0321",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Three words, bare ask to not limit characters; terse feature request about review requirements.",
+  "text": "dont limit chars"
+ },
+ "T-0322": {
+  "id": "T-0322",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Freezing, failed saves and slow loads are site-wide reliability failures; multiple issues, bug type.",
+  "text": "im having trouble with the site freezing and not saving my reviews, also takes ages to load sometimes"
+ },
+ "T-0323": {
+  "id": "T-0323",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The comment is angry (\"bloody annoying\") and says the review won't submit, claiming it's not long enough. That could be a counter bug, so review_requirements/bug fits. The profanity is mild but acceptable.",
+  "text": "this is bloody annoying, review wont submit, says i didnt write enough"
+ },
+ "T-0324": {
+  "id": "T-0324",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Three-word praise naming search is discovery, with no failure or ask, so type is other.",
+  "text": "Search works fine"
+ },
+ "T-0325": {
+  "id": "T-0325",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is a complaint about AI summaries with no ask, so ai_content/other with near_request fits.",
+  "text": "ai summaries are pretty meh, not very accurate"
+ },
+ "T-0326": {
+  "id": "T-0326",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The report button doing nothing is a bug in reporting reviews, which sits under moderation, and the plain style fits.",
+  "text": "Love the site, but the report button on reviews does nothing when I click it."
+ },
+ "T-0327": {
+  "id": "T-0327",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaint about the character limit with a fictional name and example.com email, no ask, so review_requirements/other/pii fits.",
+  "text": "my name is john smith and i think the character limit for reviews is a bit too low, example@example.com"
+ },
+ "T-0328": {
+  "id": "T-0328",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It praises the site's reliability, notes a past problem now fixed, asks for nothing, and runs over 60 words.",
+  "text": "honestly just wanted to say the site has been running really smooth on my phone lately. i use it a lot, mostly while im out and about checking cast lists and ratings, and pages load quick and nothing has crashed on me in ages. used to be a bit iffy a while back but its way better now. so yeah thanks for sorting that out, keep it up"
+ },
+ "T-0329": {
+  "id": "T-0329",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a way to report review bombers, which fits moderation_and_ratings/feature_request in plain style.",
+  "text": "can you add a feature to report users who are review bombing"
+ },
+ "T-0330": {
+  "id": "T-0330",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is an opinion about a show typed into the box, which fits general_feedback/other in film_review style.",
+  "text": "the last season of stranger things was amazing, the plot twist at the end was so cool"
+ },
+ "T-0331": {
+  "id": "T-0331",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The main issue is a review rejected as too short when it isn't, which is a bug. A second issue asks for a spoilers checkbox. The main topic is review_requirements, so multi_issue fits.",
+  "text": "cant post review, says too short but its not, and also no spoilers checkbox"
+ },
+ "T-0332": {
+  "id": "T-0332",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is general praise with no specific area and no ask, in plain style.",
+  "text": "I am happy with the site. It is easy enough for me to use and I find what I am looking for."
+ },
+ "T-0333": {
+  "id": "T-0333",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Reloading, failed rating submission and slowness are site-wide failures, so site_reliability, bug and multi_issue all fit.",
+  "text": "keeps reloading, cant submit rating, also super slow today"
+ },
+ "T-0334": {
+  "id": "T-0334",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about people rating their own films (rating integrity) with no ask, in casual lower-case style.",
+  "text": "some ppl rate their own films, thats not cool"
+ },
+ "T-0335": {
+  "id": "T-0335",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A form wiping typed input is a usability defect, and the sarcastic praise ('I just love retyping') fits the style.",
+  "text": "Great, the credits form wiped everything I typed as soon as I went back one page. I just love retyping my whole filmography."
+ },
+ "T-0336": {
+  "id": "T-0336",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A general complaint with no specific area, no failure and no ask, so general_feedback and other fit.",
+  "text": "this website is really frustrating to use"
+ },
+ "T-0337": {
+  "id": "T-0337",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It says release dates are wrong without asking for any change, which fits data_accuracy, other and near_request.",
+  "text": "some of the info is wrong, like release dates and stuff"
+ },
+ "T-0338": {
+  "id": "T-0338",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse ask to remove the character limit fits review_requirements and feature_request.",
+  "text": "remove character limit"
+ },
+ "T-0339": {
+  "id": "T-0339",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry general complaint with swearing and no specific area fits general_feedback, other and profanity.",
+  "text": "this site is fucking terrible"
+ },
+ "T-0340": {
+  "id": "T-0340",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word complaint about search with no ask, so discovery, other and terse all fit.",
+  "text": "search kinda sucks"
+ },
+ "T-0341": {
+  "id": "T-0341",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A vague general remark with no area, failure or ask fits general_feedback, other and plain.",
+  "text": "Works fine for me"
+ },
+ "T-0342": {
+  "id": "T-0342",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise of search implies it is poor, with no ask or failure described, so discovery, other and sarcastic fit.",
+  "text": "Your search is very good, just like magic, no?"
+ },
+ "T-0343": {
+  "id": "T-0343",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse complaint that the information is wrong, with no failure described and no ask, fits data_accuracy, other and near_request.",
+  "text": "info is wrong"
+ },
+ "T-0344": {
+  "id": "T-0344",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A casual complaint about the hassle of changing an email is an account_access issue with no ask and no outright failure.",
+  "text": "cant even change my email w/o hassle"
+ },
+ "T-0345": {
+  "id": "T-0345",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Long praise about the site loading fast, not freezing and saving ratings fits site_reliability, with no failure described and only a vague 'keep it that way'.",
+  "text": "Not much to complain about this time. The site loaded fast, nothing froze, and my rating saved on the first try. Last year I was ready to throw my laptop out the window every time I tried to post anything, so credit where it is due. Just keep it that way and stop messing with things that already work. I do not need a redesign, I need a site that does not fall over. That is all I have to say."
+ },
+ "T-0346": {
+  "id": "T-0346",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A complaint about unhelpful search results with no ask and no clear failure fits discovery/other with near_request.",
+  "text": "search results are really unhelpful sometimes"
+ },
+ "T-0347": {
+  "id": "T-0347",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It asks for a report button for fake ratings, which is a moderation feature request, and the casual typos fit.",
+  "text": "pls add a report button for fake ratings, theres so many bot ones on new movies"
+ },
+ "T-0348": {
+  "id": "T-0348",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Wrong dates, missing titles and outdated descriptions are all data accuracy issues, and the described errors are defects, so bug fits the multi-issue style.",
+  "text": "i've found a few data errors - wrong release date for one title and some missing titles in a series. also the descriptions for some older films are really outdated. it'd be great if these could be fixed"
+ },
+ "T-0349": {
+  "id": "T-0349",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer explains they pressed the wrong smiley, which fits a general_feedback misclick.",
+  "text": "i meant to click the happy face not the sad one"
+ },
+ "T-0350": {
+  "id": "T-0350",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is a long, rambling complaint about the site getting worse overall with no specific change asked for, so general_feedback and other fit.",
+  "text": "Honestly I was already annoyed before I even got to this page, and the site did not help. Everything feels more cluttered and slower to get through than it used to be, and every time I come back something has been moved around for no reason I can see. I used to enjoy browsing here and now it just feels like work. The whole thing has gone downhill over the last couple of years, and I am tired of pretending otherwise."
+ },
+ "T-0351": {
+  "id": "T-0351",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Crashes, slowness and unsaved changes are failures spread across the site, which fits site_reliability, bug and multi_issue.",
+  "text": "keeps crashing when i try to edit my credits, also super slow to load sometimes and my changes dont save"
+ },
+ "T-0352": {
+  "id": "T-0352",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Praise for search accuracy is a discovery comment with no failure and no ask, so other fits.",
+  "text": "The search results are generally very accurate and helpful."
+ },
+ "T-0353": {
+  "id": "T-0353",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Generic thanks with no specific area, so general_feedback, other and plain all fit.",
+  "text": "all good, just wanted to say thanks for the great service"
+ },
+ "T-0354": {
+  "id": "T-0354",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Reports a wrong release date in lowercase casual wording, which fits data_accuracy, bug and casual_typos.",
+  "text": "wrong release date for 'the big sleep' - its 1946 not 46"
+ },
+ "T-0355": {
+  "id": "T-0355",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a longer review character limit in text-speak, which fits review_requirements and feature_request.",
+  "text": "can we pls have a longer char limit for reviews? 1000 is too short"
+ },
+ "T-0356": {
+  "id": "T-0356",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A rambling letter-style comment of about 70 words asking to simplify a cluttered layout, which fits usability, feature_request and long.",
+  "text": "I'm so frustrated with the current layout, it's like you're trying to make it hard to find anything. I just want to be able to quickly check a film's cast and ratings without having to wade through a sea of irrelevant info and ads. Can you please simplify the design and make it more user-friendly? It's been like this for ages and it's really starting to get on my nerves."
+ },
+ "T-0357": {
+  "id": "T-0357",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Plain praise with no named area fits general_feedback and other.",
+  "text": "I love using IMDb, it's so much fun!"
+ },
+ "T-0358": {
+  "id": "T-0358",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The site freezing during a movie lookup is a clear failure with no specific area, so site_reliability and bug fit a plain comment.",
+  "text": "the site kept freezing on me when i was trying to look up a movie last night"
+ },
+ "T-0359": {
+  "id": "T-0359",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks for a better system to verify review authenticity, which fits moderation_and_ratings and feature_request.",
+  "text": "I think it would be beneficial to implement a more robust system for verifying the authenticity of user reviews."
+ },
+ "T-0360": {
+  "id": "T-0360",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Generic appreciation fits general_feedback, other and plain.",
+  "text": "I appreciate the efforts of the IMDb team in maintaining this valuable resource."
+ },
+ "T-0361": {
+  "id": "T-0361",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It raises wrong credits and a slow corrections process without asking for any change, so data_accuracy, other and near_request all fit.",
+  "text": "A couple of my credits are listed under the wrong role and the character names are a mess. The whole corrections process honestly feels slow and clunky for people managing their own page."
+ },
+ "T-0362": {
+  "id": "T-0362",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long comment about AI review summaries with mild criticism and no concrete ask or failure fits ai_content, other and long.",
+  "text": "i have been using imdb for many years now and i must say that the new ai features are quite interesting. i like how they summarize the reviews, it gives me a quick idea of what people think about a movie. however, sometimes the summaries are not very accurate. still, it's a good start and i'm looking forward to seeing how they improve it in the future, maybe with more data and training the ai will be able to capture the nuances of the reviews better."
+ },
+ "T-0363": {
+  "id": "T-0363",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise with no specific area, so general_feedback, other and plain all fit.",
+  "text": "I have always found the IMDb website to be a valuable resource."
+ },
+ "T-0364": {
+  "id": "T-0364",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two words naming a search failure fits discovery, bug and terse.",
+  "text": "Search fails"
+ },
+ "T-0365": {
+  "id": "T-0365",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complaint about fake ratings with no ask or malfunction fits moderation_and_ratings, other and terse.",
+  "text": "Fake ratings everywhere"
+ },
+ "T-0366": {
+  "id": "T-0366",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare phrase asking for a longer review limit fits review_requirements, feature_request and terse.",
+  "text": "longer review limit"
+ },
+ "T-0367": {
+  "id": "T-0367",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two words of generic praise fit general_feedback, other and terse.",
+  "text": "good site"
+ },
+ "T-0368": {
+  "id": "T-0368",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A lowercase, unpunctuated complaint about people rating their own films fits moderation_and_ratings and other, with no ask.",
+  "text": "people rating their own films is messed up"
+ },
+ "T-0369": {
+  "id": "T-0369",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A vague navigation complaint fits usability and other, since it names no specific change.",
+  "text": "The navigation could be more intuitive."
+ },
+ "T-0370": {
+  "id": "T-0370",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An opinion about a film typed into the feedback box fits general_feedback, other and film_review.",
+  "text": "the last movie i saw was terrible, worst film of the year"
+ },
+ "T-0371": {
+  "id": "T-0371",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Occasional site-wide slowness that doesn't stop a task, with no ask, fits site_reliability, other and near_request.",
+  "text": "Sometimes the site is really slow, it's a bit annoying"
+ },
+ "T-0372": {
+  "id": "T-0372",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Generic praise of the site fits general_feedback, other and plain, though the wording is stilted.",
+  "text": "I have always found the IMDb website to be most satisfactory"
+ },
+ "T-0373": {
+  "id": "T-0373",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A complaint about layout and navigation that names no specific change, so usability/other fits, and the style is plain.",
+  "text": "The layout of the website could be improved for easier navigation"
+ },
+ "T-0374": {
+  "id": "T-0374",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word terse bug naming a failure in the report button fits moderation_and_ratings.",
+  "text": "Report button broken!"
+ },
+ "T-0375": {
+  "id": "T-0375",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A wrong release date is data_accuracy, and it is a complaint with no ask; whether it counts as a bug is arguable, but the text does not describe a product malfunction, so other is acceptable.",
+  "text": "Still getting the release date wrong for that movie"
+ },
+ "T-0376": {
+  "id": "T-0376",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is a long, general praise comment of about 80 words with no ask or failure, so other fits and the passing layout remark doesn't change the topic.",
+  "text": "I just wanted to say thank you for providing such a vast amount of information about films and TV shows. I've been using this site for years and it's become my go to source. The layout is clear and easy to navigate, even for someone like me who's not very tech savvy. I'm very happy with the service. It's great to have all this information in one place. I appreciate the effort that must go into maintaining it all."
+ },
+ "T-0377": {
+  "id": "T-0377",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Movies cannot be found by search without trying different spellings, which is a discovery failure with wrong or empty results; the style is casual with typos.",
+  "text": "cant find some movies on the site, have to try diffrent spellings"
+ },
+ "T-0378": {
+  "id": "T-0378",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An Italian complaint about fake reviews not being removed, which fits moderation, has no ask (near_request), and is entirely in a non-English language.",
+  "text": "È frustrante vedere recensioni false che non vengono rimosse"
+ },
+ "T-0379": {
+  "id": "T-0379",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The comment complains about navigation and layout without asking for a specific change, so usability, other and near_request fit.",
+  "text": "i find it a bit hard to navigate sometimes, lots of info on the page, can be a bit much, and the layout could be a bit more intuitive, but overall it's still really user friendly and i like it"
+ },
+ "T-0380": {
+  "id": "T-0380",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer asks for a way to flag fake ratings in casual, typo-filled text, which fits moderation_and_ratings and feature_request.",
+  "text": "can we pls have a way to flag obviously fake user ratings? its gettin annoying seein 1 star reviews from ppl who obv havent even seen the movie"
+ },
+ "T-0381": {
+  "id": "T-0381",
+  "verdict": "match",
+  "problems": [],
+  "reason": "An angry complaint with swearing about many data mistakes, with no ask or specific failure, so data_accuracy/other/profanity fits.",
+  "text": "data is crap, so many mistakes, its f***ing annoying"
+ },
+ "T-0382": {
+  "id": "T-0382",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A sign-in failure with a password rejection is an account_access bug in plain style.",
+  "text": "Can't sign in, keeps saying my password is wrong"
+ },
+ "T-0383": {
+  "id": "T-0383",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A three-word complaint about review rules with no ask fits review_requirements, other and terse.",
+  "text": "too many rules"
+ },
+ "T-0384": {
+  "id": "T-0384",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The sarcastic request for an auto-generated 10/10 review mocks rating integrity and still names a change, so feature_request fits.",
+  "text": "oh wow, please add a button to auto-generate a 10/10 review"
+ },
+ "T-0385": {
+  "id": "T-0385",
+  "verdict": "match",
+  "problems": [],
+  "reason": "\"Nothing to say\" is general feedback with no failure or ask, and the style is plain.",
+  "text": "nothing to say, just happy to be here"
+ },
+ "T-0386": {
+  "id": "T-0386",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A bare phrase naming what is wanted, about watchlists, which count as lists under discovery, in three words.",
+  "text": "more watchlist options"
+ },
+ "T-0387": {
+  "id": "T-0387",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A clear, plain request to add sorting to credits, which is a layout/navigation matter.",
+  "text": "Please add an option to sort credits by release date"
+ },
+ "T-0388": {
+  "id": "T-0388",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A correction that did not save, plus a wrong description, is a data-correction bug with two issues.",
+  "text": "i tried to correct a movie title but it didnt save, also the description was wrong and i couldnt change it, very frustrating"
+ },
+ "T-0389": {
+  "id": "T-0389",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Praise for site responsiveness with no failure or ask, about the site as a whole.",
+  "text": "The website is generally quite responsive, I have not experienced any issues"
+ },
+ "T-0390": {
+  "id": "T-0390",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The form wrongly claims the character limit is exceeded, which is a bug in the review form, with a secondary minor complaint.",
+  "text": "The review submission form is not accepting my text, it says I'm exceeding the character limit but I've checked multiple times and I'm well within it. Also, the formatting options are very limited."
+ },
+ "T-0391": {
+  "id": "T-0391",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A clear request to make reordering credits easier is a feature request about a flow, which fits usability in plain style.",
+  "text": "please make it easier to reorder my credits on my filmography page"
+ },
+ "T-0392": {
+  "id": "T-0392",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Long casual comment of over 60 words, mainly positive about search, lists and where to watch, with no failure or ask.",
+  "text": "been using the search and the lists on my phone for a few weeks now and honestly its fine, i found a couple of old horror films i had forgotten about just by clicking through the recommended bits under each title. the where to watch part is handy too when im on the sofa. the genre filter is a bit confusing at first but i got used to it after a while so no real complaints"
+ },
+ "T-0393": {
+  "id": "T-0393",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The Submit button does nothing, the page jumps and an advert covers it, which is a usability bug written in a long, rambling style.",
+  "text": "I am not very good with websites so maybe it is my fault, but I tried three times to post my review and the Submit button would not do anything when I pressed it. The page just jumped back up to the top and an advert moved over the button. My words were gone when I came back. My grandson says it should not do that. I was quite upset because I had spent a long time typing it."
+ },
+ "T-0394": {
+  "id": "T-0394",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Spanish comment asking for stricter verification to prevent fake reviews fits moderation_and_ratings, feature_request and non_english.",
+  "text": "Deberían implementar un sistema de verificación más estricto para evitar reseñas falsas"
+ },
+ "T-0395": {
+  "id": "T-0395",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Login failing with a wrongly rejected email is an account_access bug, written in casual lowercase with missing apostrophes.",
+  "text": "cant login, says my email is wrong but it isnt, this is so annoying"
+ },
+ "T-0396": {
+  "id": "T-0396",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is a long complaint about boring recommendations (discovery) that describes no failure and makes no explicit ask, so 'other' fits.",
+  "text": "i'm so frustrated with the lack of good recommendations on here. i'm trying to find some new shows to watch, but the suggestions are just so boring. i want to see some hidden gems, not the same old popular shows that everyone else is watching. it's like the site is just not trying to help me discover anything new or interesting"
+ },
+ "T-0397": {
+  "id": "T-0397",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks explicitly for more detailed AI summaries, which fits ai_content, feature_request and plain.",
+  "text": "Please make AI summary more detailed for complex films"
+ },
+ "T-0398": {
+  "id": "T-0398",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It is an angry, swearing complaint about navigating the site, with no failure described and no ask.",
+  "text": "this site is fucking useless, what a complete and utter disaster. can't even navigate it without swearing"
+ },
+ "T-0399": {
+  "id": "T-0399",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The writer reports the review form wrongly saying a 40-word review is too short, a sarcastic bug report about the form's limits.",
+  "text": "oh great the review box says my review is too short when i typed like 40 words, love that for me"
+ },
+ "T-0400": {
+  "id": "T-0400",
+  "verdict": "match",
+  "problems": [],
+  "reason": "This is general praise of IMDb with no specific area as the focus, it runs over 60 words, and it reads naturally.",
+  "text": "I've been using IMDb for years and I must say it's become an indispensable resource for me. I love how it has everything in one place. The site is well-organized and easy to navigate. I appreciate the effort that goes into maintaining it. It's a great service and I'm happy to see it continue to grow and improve with new features and updates."
+ },
+ "T-0009": {
+  "id": "T-0009",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Complains about fake reviews and suggests verifying reviews, a named change, in a long rambling comment of over 60 words.",
+  "text": "There are so many fake reviews on here. It's like, I get that some people are just trying to help, but others are clearly just trying to manipulate the ratings. Can you please do something about it? Maybe verify reviews or something? It would make a big difference if you could somehow make sure the reviews are actually from real people who've seen the movies."
+ },
+ "T-0019": {
+  "id": "T-0019",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks to allow shorter reviews, which is a character-limit request in plain style.",
+  "text": "Please allow reviews with less than 50 characters. Some thoughts are brief."
+ },
+ "T-0021": {
+  "id": "T-0021",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Not finding the submit button on mobile is a usability issue, described as a failure, in casual lowercase style.",
+  "text": "cant find the button to submit my review on mobile its really annoying"
+ },
+ "T-0022": {
+  "id": "T-0022",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Casual lowercase request for help changing email; account topic fits and no failure or specific change is described.",
+  "text": "im having trouble changing my email address, can you help me with that?"
+ },
+ "T-0027": {
+  "id": "T-0027",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Casual request to lower the review character minimum fits review_requirements and feature_request.",
+  "text": "can we pls make the review char min lower? 600 is alot"
+ },
+ "T-0032": {
+  "id": "T-0032",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic complaint that an approved review vanished from the page is a moderation/approval failure, so a moderation_and_ratings bug fits.",
+  "text": "Oh wonderful, the site told me my review was approved and now it is nowhere to be found on the page. Very clever system, I must say."
+ },
+ "T-0034": {
+  "id": "T-0034",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two-word bare ask to simplify forms fits usability, feature_request and terse.",
+  "text": "simplify forms"
+ },
+ "T-0036": {
+  "id": "T-0036",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic remark about pre-release review bombing followed by an explicit ask to block ratings until release fits moderation_and_ratings and feature_request.",
+  "text": "love that anyone can 1 star bomb a movie before its even out, so smart. please block ratings until the release date"
+ },
+ "T-0042": {
+  "id": "T-0042",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise about being unable to find things fits usability, and it describes no failure and makes no ask, so other with near_request holds.",
+  "text": "i love how i've been clicking around for 10 minutes and still can't find what i'm looking for"
+ },
+ "T-0045": {
+  "id": "T-0045",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise of the character minimum complains about the rule without asking for a change, so review_requirements, other and near_request all fit.",
+  "text": "Thank you so much for the minimum character count on reviews. I had no idea that a short, honest opinion needed extra padding before it could count."
+ },
+ "T-0046": {
+  "id": "T-0046",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A generic angry complaint with mild swearing ('bloody') names no area, so general_feedback and other fit.",
+  "text": "this site is a bloody nightmare to deal with"
+ },
+ "T-0048": {
+  "id": "T-0048",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The page that keeps reloading is a failure with no clear area, and the example.com email is clearly fictional.",
+  "text": "my user page just keeps reloading, sent feedback from jsmith@example.com"
+ },
+ "T-0049": {
+  "id": "T-0049",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A terse complaint about sign-in with no ask fits account_access, other and near_request.",
+  "text": "sign in sucks"
+ },
+ "T-0052": {
+  "id": "T-0052",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A profane, vague complaint that the site doesn't work, with no specific area, fits general_feedback and other.",
+  "text": "shit website cant even get it to bloody work"
+ },
+ "T-0054": {
+  "id": "T-0054",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A rambling, casual comment of well over 60 words with general praise and no specific area or ask fits general_feedback, other and long.",
+  "text": "honestly ive been on here for ages and its just part of my routine now. i come on after every movie night and argue with myself about the score, then read what other people thought and half the time i totally disagree lol. its not perfect and some days it feels a bit cluttered but overall i like it and it never gets boring. keeps me company when im bored on the bus and i always end up staying way longer than i planned. thanks i guess"
+ },
+ "T-0055": {
+  "id": "T-0055",
+  "verdict": "match",
+  "problems": [],
+  "reason": "It covers email change and password reset in account_access, and the email problem resolved itself, so no live failure or ask remains and other fits.",
+  "text": "I have been having some issues with my account, I tried to change my email address but it didn't work at first, however after trying a few times it eventually updated successfully, and I was also able to reset my password without any problems"
+ },
+ "T-0057": {
+  "id": "T-0057",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long complaint about fake accounts and weak moderation with no specific ask, so topic, type and style all fit.",
+  "text": "I'm extremely frustrated with the state of reviews on here. There's so much noise and fake accounts, it's like they just let anyone post whatever they want. I don't know how you guys handle moderation but it feels like a losing battle. I'm at my wit's end trying to find good reviews amidst all the garbage. It's just so overwhelming and disappointing."
+ },
+ "T-0072": {
+  "id": "T-0072",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Two-word complaint about layout with no ask fits usability, other and terse.",
+  "text": "confusing layout"
+ },
+ "T-0076": {
+  "id": "T-0076",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The counter contradicts the 'too short' error, which is a defect in the review form's limits, so review_requirements and bug fit.",
+  "text": "The character counter says I have enough letters but when I send the review it says too short. This is wrong."
+ },
+ "T-0077": {
+  "id": "T-0077",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A casual request for a clear-profile-picture button reads naturally and is a feature request in the usability area.",
+  "text": "can we get a 'clear profile picture' button or somethin? its so annoying"
+ },
+ "T-0079": {
+  "id": "T-0079",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Password reset trouble that was resolved, with no ask, fits account_access and other.",
+  "text": "i had trouble resetting my password, but i managed to figure it out eventually"
+ },
+ "T-0080": {
+  "id": "T-0080",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Angry, swearing comment asking to lift review length limits fits review_requirements, feature_request and profanity.",
+  "text": "stop being such dicks about review length, let people write what they want"
+ },
+ "T-0086": {
+  "id": "T-0086",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Asks to see the outcome of data corrections, which is the corrections process, and names a specific change wanted.",
+  "text": "Please let us see whether a data correction was accepted or rejected after we send it."
+ },
+ "T-0088": {
+  "id": "T-0088",
+  "verdict": "match",
+  "problems": [],
+  "reason": "General praise for the site with no specific area and no ask fits general_feedback and other.",
+  "text": "IMDb is an invaluable resource for tracking my work and staying connected to the film community, thank you for maintaining it"
+ },
+ "T-0089": {
+  "id": "T-0089",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A neutral statement about the review rules fits review_requirements, other and plain.",
+  "text": "the review rules are clear, i will follow them"
+ },
+ "T-0091": {
+  "id": "T-0091",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sarcastic praise that implies wanting an easier review-posting process fits review_requirements and feature_request.",
+  "text": "cant believe you still dont let me post a review without all that hassle great job imdb"
+ },
+ "T-0092": {
+  "id": "T-0092",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Sign-in failure and a broken password reset are both account_access bugs, so the multi_issue style holds.",
+  "text": "cant sign in, says my email is wrong but i've tried multiple times, and password reset isnt working either"
+ },
+ "T-0094": {
+  "id": "T-0094",
+  "verdict": "match",
+  "problems": [],
+  "reason": "Several complaints about search, filters and lists all sit under discovery, with no failure and no ask, so type is other.",
+  "text": "I find the search hard to use and the filters have so many options I don't know which to pick. The lists of films are also hard to make sense of when I just want to find something to watch."
+ },
+ "T-0095": {
+  "id": "T-0095",
+  "verdict": "match",
+  "problems": [],
+  "reason": "A long complaint about fake or low-effort ratings and unanswered reports, with no stated change wanted, fits moderation_and_ratings, other and near_request.",
+  "text": "Honestly I came here already annoyed because every time I look at a movie I like the score looks way off. You open the reviews and half of them are obviously written by people who never watched it, all one star or ten stars with a single sentence and nothing else. Its been like this for months on anything popular and it makes the ratings pretty much useless to me. I report them and nothing seems to happen. Not sure why this site lets it go on, it really makes the whole rating system feel like a joke now."
+ },
+ "T-0096": {
+  "id": "T-0096",
+  "verdict": "match",
+  "problems": [],
+  "reason": "The report button fails with an error when reporting a bot review, a clear moderation-area bug in plain style.",
+  "text": "reported a review that was clearly a bot and the report button just spun then said something went wrong, tried 3 times"
+ }
+}
