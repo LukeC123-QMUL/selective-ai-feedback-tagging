@@ -12,7 +12,7 @@ export interface Comment {
   style: string;
 }
 
-const datasetDir = fileURLToPath(new URL("../../dataset/", import.meta.url));
+const datasetDir = fileURLToPath(new URL("../../dataset/data/", import.meta.url));
 
 export const loadComments = (set: SetName): Comment[] => {
   const rows: Record<string, string>[] = parse(readFileSync(`${datasetDir}slots-${set}.csv`, "utf8"), {

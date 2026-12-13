@@ -1,7 +1,7 @@
 /**
  * The tag options shared by every tagging path. Both Nova Micro and the Decider see these exact
  * descriptions, so the comparison isn't skewed by one model getting better instructions.
- * Condensed from dataset/labelling-guide-2026-11-12.md.
+ * Condensed from dataset/design/labelling-guide.md.
  */
 
 export const TOPICS = {

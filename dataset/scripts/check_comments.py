@@ -4,10 +4,10 @@
 # ///
 """Screen generated comments against their intended tags with a raw Bedrock checker model.
 
-Usage:
-    uv run check_comments.py calibrate                 # agreement with Luke's existing reviews
-    uv run check_comments.py screen --set test         # check every unreviewed comment
-    uv run check_comments.py queue --set test --sample 30   # write the human review queue
+Run from the repository root:
+    uv run dataset/scripts/check_comments.py calibrate
+    uv run dataset/scripts/check_comments.py screen --set test
+    uv run dataset/scripts/check_comments.py queue --set test --sample 30
 
 The checker sees the same rules as the review tool plus the full labelling guide. It answers
 "match" or "mismatch" per comment. It is a screen, not ground truth: Luke reviews everything it
@@ -30,13 +30,17 @@ from botocore.config import Config
 
 from review_tool import RULES
 
-HERE = Path(__file__).parent
-RUNS = HERE / "runs"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+DESIGN_DIR = ROOT / "design"
+HUMAN_RECORDS_DIR = ROOT / "records" / "human"
+CHECKER_RECORDS_DIR = ROOT / "records" / "checker"
+RUNS_DIR = ROOT / "records" / "model-runs"
 REGION = "us-east-1"
 MODEL = "us.anthropic.claude-sonnet-5-5"
 BATCH = 10
 SEED = 2026_12_13
-GUIDE = (HERE / "labelling-guide-2026-11-12.md").read_text(encoding="utf-8")
+GUIDE = (DESIGN_DIR / "labelling-guide.md").read_text(encoding="utf-8")
 
 
 def rules_text():
@@ -79,7 +83,7 @@ PROMPT_SHA = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12]
 
 
 def load_slots(set_name):
-    with open(HERE / f"slots-{set_name}.csv", encoding="utf-8") as f:
+    with open(DATA_DIR / f"slots-{set_name}.csv", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 
 
@@ -91,8 +95,8 @@ class Checker:
     def __init__(self, log_name):
         self.client = boto3.client("bedrock-runtime", region_name=REGION,
                                    config=Config(retries={"max_attempts": 10, "mode": "adaptive"}, read_timeout=120))
-        RUNS.mkdir(exist_ok=True)
-        self.log_path = RUNS / f"{datetime.now():%Y-%m-%dT%H%M%S}-check-{log_name}.jsonl"
+        RUNS_DIR.mkdir(parents=True, exist_ok=True)
+        self.log_path = RUNS_DIR / f"{datetime.now():%Y-%m-%dT%H%M%S}-check-{log_name}.jsonl"
 
     def check_batch(self, items):
         payload = [{"id": i["id"], "topic": i["topic"], "type": i["type"], "style": i["style"],
@@ -142,11 +146,11 @@ def cmd_calibrate(_):
     items, human = [], {}
     for set_name in ("tuning", "test"):
         rows = {r["id"]: r for r in load_slots(set_name)}
-        for slot_id, rv in load_json(HERE / f"reviews-{set_name}.json").items():
+        for slot_id, rv in load_json(HUMAN_RECORDS_DIR / f"reviews-{set_name}.json").items():
             items.append(item(rows[slot_id], rv["text"]))
             human[slot_id] = rv["verdict"] == "ok"
     results = Checker("calibrate").run(items)
-    (HERE / "checker-calibration.json").write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
+    (CHECKER_RECORDS_DIR / "checker-calibration.json").write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
 
     tp = [i for i in human if not human[i] and results[i]["verdict"] == "mismatch"]
     fn = [i for i in human if not human[i] and results[i]["verdict"] == "match"]
@@ -162,12 +166,12 @@ def cmd_calibrate(_):
 
 def cmd_screen(args):
     rows = load_slots(args.set)
-    reviews = load_json(HERE / f"reviews-{args.set}.json")
+    reviews = load_json(HUMAN_RECORDS_DIR / f"reviews-{args.set}.json")
     only = set(args.ids.split(",")) if args.ids else None
     todo = [item(r, r["text"]) for r in rows
             if (r["id"] in only if only else not (r["id"] in reviews and reviews[r["id"]]["text"] == r["text"]))]
     results = Checker(f"screen-{args.set}").run(todo)
-    path = HERE / f"checker-{args.set}.json"
+    path = CHECKER_RECORDS_DIR / f"checker-{args.set}.json"
     existing = load_json(path)
     existing.update(results)
     path.write_text(json.dumps(existing, indent=1, ensure_ascii=False), encoding="utf-8")
@@ -176,16 +180,16 @@ def cmd_screen(args):
 
 
 def cmd_queue(args):
-    checker = load_json(HERE / f"checker-{args.set}.json")
+    checker = load_json(CHECKER_RECORDS_DIR / f"checker-{args.set}.json")
     rows = {r["id"]: r for r in load_slots(args.set)}
-    reviews = load_json(HERE / f"reviews-{args.set}.json")
+    reviews = load_json(HUMAN_RECORDS_DIR / f"reviews-{args.set}.json")
     current = {i: c for i, c in checker.items() if i in rows and c["text"] == rows[i]["text"]
                and not (i in reviews and reviews[i]["text"] == rows[i]["text"])}
     flagged = sorted(i for i, c in current.items() if c["verdict"] == "mismatch")
     passed = sorted(i for i, c in current.items() if c["verdict"] == "match")
     sample = sorted(random.Random(SEED).sample(passed, min(args.sample, len(passed))))
     queue = {"flagged": flagged, "sample_of_passed": sample, "created": datetime.now(timezone.utc).isoformat()}
-    (HERE / f"queue-{args.set}.json").write_text(json.dumps(queue, indent=1), encoding="utf-8")
+    (CHECKER_RECORDS_DIR / f"queue-{args.set}.json").write_text(json.dumps(queue, indent=1), encoding="utf-8")
     print(f"Queue: {len(flagged)} flagged + {len(sample)} sampled from {len(passed)} passed")
 
 

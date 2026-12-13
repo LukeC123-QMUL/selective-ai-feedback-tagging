@@ -4,16 +4,16 @@
 # ///
 """Generate comment text for the slot files with raw Bedrock Converse calls.
 
-Usage:
-    uv run generate_comments.py generate --set tuning --dry-run           # print the first prompt, no calls
-    uv run generate_comments.py generate --set tuning --limit-batches 1   # smoke test, one batch
-    uv run generate_comments.py generate --set tuning                     # fill every empty slot
-    uv run generate_comments.py generate --set tuning --ids U-0004,U-0019 # regenerate specific slots
-    uv run generate_comments.py generate --set tuning --ids U-0004 --feedback "..."  # with a reason
-    uv run generate_comments.py check --set tuning                        # duplicate and real-overlap report
+Run from the repository root:
+    uv run dataset/scripts/generate_comments.py generate --set tuning --dry-run
+    uv run dataset/scripts/generate_comments.py generate --set tuning --limit-batches 1
+    uv run dataset/scripts/generate_comments.py generate --set tuning
+    uv run dataset/scripts/generate_comments.py generate --set tuning --ids U-0004,U-0019
+    uv run dataset/scripts/generate_comments.py generate --set tuning --ids U-0004 --feedback "..."
+    uv run dataset/scripts/generate_comments.py check --set tuning
 
 Each call is identical apart from the batch of slots: same model, system prompt and
-parameters, no tools. Every request and response is logged to runs/*.jsonl.
+parameters, no tools. Every request and response is logged to records/model-runs/*.jsonl.
 
 Generated text goes in `generated_text` and is never edited by hand. `text` starts as a
 copy and is the reviewed version, so `generated_text` vs `text` shows every review edit.
@@ -35,8 +35,9 @@ from pathlib import Path
 import boto3
 from botocore.config import Config
 
-HERE = Path(__file__).parent
-RUNS = HERE / "runs"
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
+RUNS_DIR = ROOT / "records" / "model-runs"
 REGION = "us-east-1"
 DEFAULT_MODEL = {
     "tuning": "us.anthropic.claude-sonnet-5-5",
@@ -110,7 +111,7 @@ ENGLISH_STOPWORDS = set("the a an and or but is are was were to of in on for it 
 
 
 def slot_path(set_name):
-    return HERE / f"slots-{set_name}.csv"
+    return DATA_DIR / f"slots-{set_name}.csv"
 
 
 def load_slots(set_name):
@@ -269,6 +270,8 @@ def cmd_generate(args):
         todo = [by_id[i] for i in ids]
     else:
         todo = [r for r in rows if not r["generated_text"]]
+        if args.dry_run and not todo:
+            todo = rows[:args.batch_size]
     batches = [todo[i:i + args.batch_size] for i in range(0, len(todo), args.batch_size)]
     if args.limit_batches:
         batches = batches[:args.limit_batches]
@@ -282,8 +285,8 @@ def cmd_generate(args):
         print("=== SYSTEM ===\n" + SYSTEM_PROMPT + "\n\n=== USER (batch 1) ===\n" + build_user_message(batches[0], personas))
         return
 
-    RUNS.mkdir(exist_ok=True)
-    log_path = RUNS / f"{datetime.now():%Y-%m-%dT%H%M%S}-{args.set}.jsonl"
+    RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    log_path = RUNS_DIR / f"{datetime.now():%Y-%m-%dT%H%M%S}-{args.set}.jsonl"
     gen = Generator(model, args.temperature, log_path)
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         outcomes = list(pool.map(lambda nb: gen.run_batch(nb[0], nb[1], personas, args.feedback), enumerate(batches, 1)))
@@ -300,7 +303,7 @@ def cmd_generate(args):
     save_slots(args.set, rows)
 
     done = sum(len(r) for r, _ in outcomes)
-    print(f"Generated {done} comments, log: {log_path.relative_to(HERE)}")
+    print(f"Generated {done} comments, log: {log_path.relative_to(ROOT)}")
     if failed:
         print(f"{len(failed)} slots still invalid after {MAX_ATTEMPTS} attempts (write these by hand):")
         for slot_id, reason in sorted(failed.items()):

@@ -1,8 +1,10 @@
 """Generate the comment slot files from the scenario matrix, and the blind labelling files.
 
-Usage:
-    python generate_slots.py slots              # writes slots-tuning.csv and slots-test.csv
-    python generate_slots.py labelling          # writes labelling-tuning.csv and labelling-test.csv
+Run from the repository root:
+    uv run dataset/scripts/generate_slots.py slots
+    uv run dataset/scripts/generate_slots.py labelling
+
+Outputs are written to dataset/data/.
 
 The slot files are the authoring record: fill in `text` for each row. The labelling
 files contain only `id` and `text`, shuffled, so labelling is blind to the intended cell.
@@ -16,11 +18,12 @@ from collections import Counter
 from pathlib import Path
 
 SEED = 2026_11_12
-HERE = Path(__file__).parent
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data"
 
 TYPES = ("bug", "feature_request", "other")
 
-# Topic -> (bug, feature_request, other), copied from scenario-matrix-2026-11-12.md
+# Topic -> (bug, feature_request, other), copied from design/scenario-matrix.md
 MATRIX = {
     "test": {
         "general_feedback": (0, 5, 95),
@@ -156,7 +159,7 @@ def write_csv(path, fields, rows):
 def cmd_slots(force):
     rng = random.Random(SEED)
     for set_name in ("tuning", "test"):
-        path = HERE / f"slots-{set_name}.csv"
+        path = DATA_DIR / f"slots-{set_name}.csv"
         if path.exists() and not force:
             sys.exit(f"{path.name} exists and may hold written comments. Use --force to overwrite.")
         slots = generate_slots(set_name, rng)
@@ -167,13 +170,13 @@ def cmd_slots(force):
 def cmd_labelling():
     rng = random.Random(SEED + 1)
     for set_name in ("tuning", "test"):
-        with open(HERE / f"slots-{set_name}.csv", encoding="utf-8") as f:
+        with open(DATA_DIR / f"slots-{set_name}.csv", encoding="utf-8") as f:
             slots = list(csv.DictReader(f))
         missing = [s["id"] for s in slots if not s["text"].strip()]
         if missing:
             sys.exit(f"{set_name}: {len(missing)} slots have no text yet, e.g. {missing[:5]}")
         rng.shuffle(slots)
-        path = HERE / f"labelling-{set_name}.csv"
+        path = DATA_DIR / f"labelling-{set_name}.csv"
         write_csv(path, ["id", "text"], slots)
         print(f"Wrote {len(slots)} comments to {path.name}")
 

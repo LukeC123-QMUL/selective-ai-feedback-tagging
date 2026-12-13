@@ -4,16 +4,16 @@
 # ///
 """Swipe-style review of generated comments.
 
-Usage:
-    uv run review_tool.py --set tuning            # then open http://localhost:8765
-    uv run review_tool.py --set tuning --port 8800
+Run from the repository root:
+    uv run dataset/scripts/review_tool.py --set tuning
+    uv run dataset/scripts/review_tool.py --set tuning --port 8800
 
 Binds to 127.0.0.1 only. From a laptop, forward the port first:
     ssh -L 8765:localhost:8765 <dev-desktop>
 
-Reviews are saved to reviews-<set>.json after every swipe, so the tab can be closed at
-any time. A review is tied to the exact text it was made against: if a comment is later
-regenerated or edited, it shows up as unreviewed again.
+Reviews are saved to dataset/records/human/reviews-<set>.json after every swipe, so the tab can
+be closed at any time. A review is tied to the exact text it was made against: if a comment is
+later regenerated or edited, it shows up as unreviewed again.
 """
 
 import argparse
@@ -24,10 +24,14 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-HERE = Path(__file__).parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+ROOT = SCRIPTS_DIR.parent
+DATA_DIR = ROOT / "data"
+CHECKER_RECORDS_DIR = ROOT / "records" / "checker"
+HUMAN_RECORDS_DIR = ROOT / "records" / "human"
 HOST = "127.0.0.1"
 
-# Plain-language rules, taken from labelling-guide-2026-11-12.md and scenario-matrix-2026-11-12.md.
+# Plain-language rules, taken from design/labelling-guide.md and design/scenario-matrix.md.
 RULES = {
     "topic": {
         "review_requirements": {
@@ -136,10 +140,10 @@ REASONS = [
 
 class Store:
     def __init__(self, set_name, queue=False):
-        self.slots_path = HERE / f"slots-{set_name}.csv"
-        self.queue_path = HERE / f"queue-{set_name}.json" if queue else None
-        self.checker_path = HERE / f"checker-{set_name}.json"
-        self.reviews_path = HERE / f"reviews-{set_name}.json"
+        self.slots_path = DATA_DIR / f"slots-{set_name}.csv"
+        self.queue_path = CHECKER_RECORDS_DIR / f"queue-{set_name}.json" if queue else None
+        self.checker_path = CHECKER_RECORDS_DIR / f"checker-{set_name}.json"
+        self.reviews_path = HUMAN_RECORDS_DIR / f"reviews-{set_name}.json"
         self.lock = threading.Lock()
 
     def slots(self):
@@ -174,7 +178,7 @@ class Store:
 
 
 def make_handler(store):
-    page = (HERE / "review_tool.html").read_bytes()
+    page = (SCRIPTS_DIR / "review_tool.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
