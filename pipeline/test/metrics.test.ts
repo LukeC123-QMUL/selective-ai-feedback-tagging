@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calibration, lowerBound95, wilson } from "../src/metrics.js";
+import { bootstrap, calibration, lowerBound95, pairedDifference, wilson } from "../src/metrics.js";
 
 describe("wilson", () => {
   it("matches a published value (Newcombe 1998: 81/263)", () => {
@@ -30,5 +30,28 @@ describe("calibration", () => {
 
   it("puts confidence 1.0 in the top bin", () => {
     expect(calibration([{ confidence: 1, correct: true }]).bins[0]?.from).toBeCloseTo(0.9);
+  });
+});
+
+describe("pairedDifference", () => {
+  it("counts only the items where the systems disagree", () => {
+    const a = [true, true, true, false, true];
+    const b = [true, false, false, false, true];
+    const result = pairedDifference(a, b);
+    expect(result.onlyA).toBe(2);
+    expect(result.onlyB).toBe(0);
+    expect(result.difference).toBeCloseTo(0.4);
+    expect(result.low).toBeLessThan(result.difference);
+  });
+});
+
+describe("bootstrap", () => {
+  it("is reproducible and brackets the sample mean", () => {
+    const items = Array.from({ length: 100 }, (_, i) => (i < 80 ? 1 : 0));
+    const mean = (s: number[]) => s.reduce((x, y) => x + y, 0) / s.length;
+    const first = bootstrap(items, mean);
+    expect(bootstrap(items, mean)).toEqual(first);
+    expect(first.low).toBeLessThan(0.8);
+    expect(first.high).toBeGreaterThan(0.8);
   });
 });

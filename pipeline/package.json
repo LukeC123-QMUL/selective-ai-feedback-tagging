@@ -10,13 +10,16 @@
     "baseline": "tsx src/cli/baseline.ts",
     "decider": "tsx src/cli/decider.ts",
     "tune": "tsx src/cli/tune.ts",
-    "iam-check": "tsx src/cli/iam-check.ts"
+    "iam-check": "tsx src/cli/iam-check.ts",
+    "evaluate": "tsx src/cli/evaluate.ts"
   },
   "license": "MIT",
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1189.0",
     "@aws-sdk/client-sts": "^3.1193.0",
-    "csv-parse": "^7.0.3"
+    "csv-parse": "^7.0.3",
+    "vega": "^6.4.3",
+    "vega-lite": "^6.5.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

@@ -1,0 +1,543 @@
+{
+ "set": "test",
+ "comments": 400,
+ "thresholds": {
+  "topic": 0.5,
+  "type": 0.85
+ },
+ "thresholdsSource": "results/tuning-analysis.json (chosen on the tuning set before this run)",
+ "bothCorrect": {
+  "novaOnly": {
+   "k": 306,
+   "n": 400,
+   "value": 0.765,
+   "low": 0.721049458451181,
+   "high": 0.8039090254728648
+  },
+  "deciderOnly": {
+   "k": 351,
+   "n": 400,
+   "value": 0.8775,
+   "low": 0.8417313726716423,
+   "high": 0.9060868449937435
+  },
+  "hybrid": {
+   "k": 344,
+   "n": 400,
+   "value": 0.86,
+   "low": 0.8225607691319421,
+   "high": 0.8905903788403464
+  }
+ },
+ "perQuestion": {
+  "nova": {
+   "topic": {
+    "k": 343,
+    "n": 400,
+    "value": 0.8575,
+    "low": 0.8198370237701494,
+    "high": 0.8883616856745539
+   },
+   "type": {
+    "k": 360,
+    "n": 400,
+    "value": 0.9,
+    "low": 0.8666894233787863,
+    "high": 0.9257007410348677
+   }
+  },
+  "decider": {
+   "topic": {
+    "k": 383,
+    "n": 400,
+    "value": 0.9575,
+    "low": 0.9329979454424755,
+    "high": 0.9732983051056412
+   },
+   "type": {
+    "k": 366,
+    "n": 400,
+    "value": 0.915,
+    "low": 0.8835678154456257,
+    "high": 0.9385369801335404
+   }
+  }
+ },
+ "coverage": {
+  "overall": {
+   "k": 299,
+   "n": 400,
+   "value": 0.7475,
+   "low": 0.7027083553272306,
+   "high": 0.7875830589037178
+  },
+  "byType": {
+   "bug": {
+    "k": 69,
+    "n": 80,
+    "value": 0.8625,
+    "low": 0.770328998483927,
+    "high": 0.9214528571027856
+   },
+   "feature_request": {
+    "k": 64,
+    "n": 100,
+    "value": 0.64,
+    "low": 0.5423540237328172,
+    "high": 0.7272877966118639
+   },
+   "other": {
+    "k": 166,
+    "n": 220,
+    "value": 0.7545454545454545,
+    "low": 0.6936305468978045,
+    "high": 0.806723590176481
+   }
+  },
+  "target": 0.25
+ },
+ "accepted": {
+  "deciderCorrect": {
+   "k": 276,
+   "n": 299,
+   "value": 0.9230769230769231,
+   "low": 0.8872227620232128,
+   "high": 0.9481978601550992
+  },
+  "novaCorrectOnSameComments": {
+   "k": 238,
+   "n": 299,
+   "value": 0.7959866220735786,
+   "low": 0.7466910100186674,
+   "high": 0.8377732197266339
+  },
+  "oneSidedLowerBound95": 0.8937655430676166,
+  "rule": "one-sided 95% lower bound on accepted accuracy >= 95%",
+  "rulePasses": false,
+  "errors": [
+   {
+    "id": "T-0006",
+    "expected": {
+     "topic": "moderation_and_ratings",
+     "type": "bug"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "terse"
+   },
+   {
+    "id": "T-0010",
+    "expected": {
+     "topic": "moderation_and_ratings",
+     "type": "feature_request"
+    },
+    "got": {
+     "topic": "review_requirements",
+     "type": "feature_request"
+    },
+    "style": "sarcastic"
+   },
+   {
+    "id": "T-0117",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "casual_typos"
+   },
+   {
+    "id": "T-0120",
+    "expected": {
+     "topic": "moderation_and_ratings",
+     "type": "bug"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0132",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "pii"
+   },
+   {
+    "id": "T-0160",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "style": "pii"
+   },
+   {
+    "id": "T-0164",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "casual_typos"
+   },
+   {
+    "id": "T-0168",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0194",
+    "expected": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "other"
+    },
+    "style": "profanity"
+   },
+   {
+    "id": "T-0214",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "multi_issue"
+   },
+   {
+    "id": "T-0248",
+    "expected": {
+     "topic": "site_reliability",
+     "type": "other"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "long"
+   },
+   {
+    "id": "T-0274",
+    "expected": {
+     "topic": "site_reliability",
+     "type": "other"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "multi_issue"
+   },
+   {
+    "id": "T-0299",
+    "expected": {
+     "topic": "discovery",
+     "type": "bug"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0303",
+    "expected": {
+     "topic": "site_reliability",
+     "type": "other"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "terse"
+   },
+   {
+    "id": "T-0316",
+    "expected": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "got": {
+     "topic": "usability",
+     "type": "other"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0332",
+    "expected": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "got": {
+     "topic": "usability",
+     "type": "other"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0336",
+    "expected": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "got": {
+     "topic": "usability",
+     "type": "other"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0337",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0350",
+    "expected": {
+     "topic": "general_feedback",
+     "type": "other"
+    },
+    "got": {
+     "topic": "usability",
+     "type": "other"
+    },
+    "style": "long"
+   },
+   {
+    "id": "T-0371",
+    "expected": {
+     "topic": "site_reliability",
+     "type": "other"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0375",
+    "expected": {
+     "topic": "data_accuracy",
+     "type": "other"
+    },
+    "got": {
+     "topic": "data_accuracy",
+     "type": "bug"
+    },
+    "style": "plain"
+   },
+   {
+    "id": "T-0384",
+    "expected": {
+     "topic": "moderation_and_ratings",
+     "type": "feature_request"
+    },
+    "got": {
+     "topic": "ai_content",
+     "type": "feature_request"
+    },
+    "style": "sarcastic"
+   },
+   {
+    "id": "T-0393",
+    "expected": {
+     "topic": "usability",
+     "type": "bug"
+    },
+    "got": {
+     "topic": "site_reliability",
+     "type": "bug"
+    },
+    "style": "long"
+   }
+  ]
+ },
+ "hybridMinusNova": {
+  "difference": 0.095,
+  "low": 0.06385953956109257,
+  "high": 0.12614046043890745,
+  "onlyA": 41,
+  "onlyB": 3,
+  "criterion": "lower bound above -2 percentage points",
+  "passes": true
+ },
+ "reweightedToRealMix": {
+  "method": "type shares (2% bug, 25% request, 73% other), then topic shares within non-bugs, from 200 real comments",
+  "novaOnly": 0.8373607284205454,
+  "hybrid": 0.8853913497281497,
+  "coverage": 0.804810357248588,
+  "acceptedAccuracy": 0.9379861145919505
+ },
+ "calibration": {
+  "topic": {
+   "bins": [
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "count": 1,
+     "meanConfidence": 0.339,
+     "accuracy": 0
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "count": 4,
+     "meanConfidence": 0.44845,
+     "accuracy": 0.75
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "count": 17,
+     "meanConfidence": 0.5479823529411765,
+     "accuracy": 0.8235294117647058
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "count": 13,
+     "meanConfidence": 0.649776923076923,
+     "accuracy": 0.6923076923076923
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "count": 26,
+     "meanConfidence": 0.7569346153846155,
+     "accuracy": 0.8461538461538461
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "count": 41,
+     "meanConfidence": 0.864339024390244,
+     "accuracy": 0.9512195121951219
+    },
+    {
+     "from": 0.9,
+     "to": 1,
+     "count": 298,
+     "meanConfidence": 0.973894630872484,
+     "accuracy": 0.9932885906040269
+    }
+   ],
+   "ece": 0.04610899999999943,
+   "eceInterval95": {
+    "low": 0.0317957499999993,
+    "high": 0.06616299999999979
+   }
+  },
+  "type": {
+   "bins": [
+    {
+     "from": 0.3,
+     "to": 0.4,
+     "count": 1,
+     "meanConfidence": 0.3612,
+     "accuracy": 0
+    },
+    {
+     "from": 0.4,
+     "to": 0.5,
+     "count": 4,
+     "meanConfidence": 0.465275,
+     "accuracy": 1
+    },
+    {
+     "from": 0.5,
+     "to": 0.6,
+     "count": 21,
+     "meanConfidence": 0.5530476190476191,
+     "accuracy": 0.47619047619047616
+    },
+    {
+     "from": 0.6,
+     "to": 0.7,
+     "count": 14,
+     "meanConfidence": 0.6467785714285714,
+     "accuracy": 0.6428571428571429
+    },
+    {
+     "from": 0.7,
+     "to": 0.8,
+     "count": 21,
+     "meanConfidence": 0.7535285714285714,
+     "accuracy": 0.8095238095238095
+    },
+    {
+     "from": 0.8,
+     "to": 0.9,
+     "count": 29,
+     "meanConfidence": 0.8503448275862068,
+     "accuracy": 0.9310344827586207
+    },
+    {
+     "from": 0.9,
+     "to": 1,
+     "count": 310,
+     "meanConfidence": 0.9788219354838715,
+     "accuracy": 0.964516129032258
+    }
+   ],
+   "ece": 0.03029925000000047,
+   "eceInterval95": {
+    "low": 0.019407500000000244,
+    "high": 0.058566000000000465
+   }
+  }
+ },
+ "cost": {
+  "novaTokensPerComment": {
+   "input": 983.1225,
+   "output": 22.7825
+  },
+  "novaCostPerComment": 0.00003759883749999999,
+  "novaCostPer8000Comments": 0.3007906999999999,
+  "hybridNovaCostPer8000Comments": 0.07594965174999996
+ },
+ "latencyMs": {
+  "novaMedian": 599,
+  "deciderMedianLocalCpu": 9210
+ }
+}

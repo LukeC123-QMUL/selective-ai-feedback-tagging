@@ -46,3 +46,38 @@ export const calibration = (points: { confidence: number; correct: boolean }[], 
   const ece = out.reduce((s, bin) => s + (bin.count / points.length) * Math.abs(bin.meanConfidence - bin.accuracy), 0);
   return { bins: out, ece };
 };
+
+/**
+ * Difference of two paired proportions (system A minus system B on the same items), with a 95%
+ * Wald interval: d = (b - c) / n, where b = only A right and c = only B right.
+ */
+export const pairedDifference = (aRight: boolean[], bRight: boolean[], z = Z95_TWO_SIDED) => {
+  const n = aRight.length;
+  let onlyA = 0;
+  let onlyB = 0;
+  aRight.forEach((a, i) => {
+    if (a && !bRight[i]) onlyA += 1;
+    if (!a && bRight[i]) onlyB += 1;
+  });
+  const d = (onlyA - onlyB) / n;
+  const se = Math.sqrt(onlyA + onlyB - ((onlyA - onlyB) ** 2) / n) / n;
+  return { difference: d, low: d - z * se, high: d + z * se, onlyA, onlyB };
+};
+
+/** Deterministic random numbers (mulberry32), so bootstrap results are reproducible. */
+export const seededRandom = (seed: number) => () => {
+  seed = (seed + 0x6d2b79f5) | 0;
+  let t = seed;
+  t = Math.imul(t ^ (t >>> 15), t | 1);
+  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+};
+
+/** Percentile bootstrap 95% interval for any statistic of a sample. */
+export const bootstrap = <T>(items: T[], statistic: (sample: T[]) => number, resamples = 2000, seed = 20261218) => {
+  const random = seededRandom(seed);
+  const values = Array.from({ length: resamples }, () =>
+    statistic(Array.from({ length: items.length }, () => items[Math.floor(random() * items.length)]!)),
+  ).sort((a, b) => a - b);
+  return { low: values[Math.floor(0.025 * resamples)]!, high: values[Math.floor(0.975 * resamples) - 1]! };
+};
