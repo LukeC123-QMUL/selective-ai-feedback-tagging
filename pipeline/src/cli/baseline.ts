@@ -10,12 +10,17 @@ import { createHash } from "node:crypto";
  * results/nova-<set>.jsonl. Re-running skips comments already tagged, so a failed run can resume.
  *
  *   npm run baseline -- --set tuning
+ *   npm run baseline -- --set test --model us.openai.gpt-6.2-sol --name gpt
+ *
+ * Cost below uses Nova Micro prices; for other models compute it from the saved token counts.
  */
 
 const { values } = parseArgs({
   options: {
     set: { type: "string", default: "tuning" },
     concurrency: { type: "string", default: "5" },
+    model: { type: "string", default: NOVA_MICRO_MODEL_ID },
+    name: { type: "string", default: "nova" },
   },
 });
 const set = values.set as SetName;
@@ -23,7 +28,7 @@ if (set !== "tuning" && set !== "test") throw new Error("--set must be tuning or
 
 const resultsDir = fileURLToPath(new URL("../../results/", import.meta.url));
 mkdirSync(resultsDir, { recursive: true });
-const outPath = `${resultsDir}nova-${set}.jsonl`;
+const outPath = `${resultsDir}${values.name}-${set}.jsonl`;
 
 const done = new Set(
   existsSync(outPath)
@@ -34,7 +39,7 @@ const done = new Set(
     : [],
 );
 const comments = loadComments(set).filter((c) => !done.has(c.id));
-const tag = createNovaTagger();
+const tag = createNovaTagger(undefined, values.model);
 const promptSha = createHash("sha256").update(SYSTEM_PROMPT).digest("hex").slice(0, 12);
 
 let next = 0;
@@ -48,7 +53,7 @@ const worker = async () => {
         outPath,
         `${JSON.stringify({
           id: comment.id,
-          model: NOVA_MICRO_MODEL_ID,
+          model: values.model,
           system_prompt_sha: promptSha,
           predicted: result.tags,
           expected: comment.expected,
@@ -91,7 +96,7 @@ const tokens = rows.reduce(
 );
 const latencies = rows.map((r) => r.latency_ms).sort((a, b) => a - b);
 
-console.log(`Nova Micro on ${set}: ${rows.length} comments (${comments.length - failures} new, ${failures} failed)`);
+console.log(`${values.model} on ${set}: ${rows.length} comments (${comments.length - failures} new, ${failures} failed)`);
 console.log(`  topic ${pct(topicRight)}, type ${pct(typeRight)}, both ${pct(bothRight)}`);
 console.log(
   `  tokens in ${tokens.inputTokens}, out ${tokens.outputTokens}, cost $${costUsd(tokens).toFixed(5)}, ` +

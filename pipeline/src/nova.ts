@@ -49,12 +49,13 @@ const TAG_TOOL: Tool = {
 /** Stops a comment closing the delimiter early and smuggling text outside it. */
 export const wrapComment = (text: string) => `<comment>\n${text.replaceAll(/<\/?comment>/gi, "")}\n</comment>`;
 
-export const buildRequest = (text: string): ConverseCommandInput => ({
-  modelId: NOVA_MICRO_MODEL_ID,
+export const buildRequest = (text: string, modelId = NOVA_MICRO_MODEL_ID): ConverseCommandInput => ({
+  modelId,
   system: [{ text: SYSTEM_PROMPT }],
   messages: [{ role: "user", content: [{ text: wrapComment(text) }] }],
   toolConfig: { tools: [TAG_TOOL], toolChoice: { tool: { name: "tag_comment" } } },
-  inferenceConfig: { temperature: 0, maxTokens: 100 },
+  // Some newer models reject the temperature field, so it is only set for Nova models.
+  inferenceConfig: modelId.includes("amazon.nova") ? { temperature: 0, maxTokens: 100 } : { maxTokens: 1000 },
 });
 
 export const parseTags = (input: unknown): Tags => {
@@ -76,14 +77,18 @@ export interface NovaResult {
 export const costUsd = ({ inputTokens, outputTokens }: Pick<NovaResult, "inputTokens" | "outputTokens">) =>
   (inputTokens / 1000) * NOVA_MICRO_PRICE.inputPer1k + (outputTokens / 1000) * NOVA_MICRO_PRICE.outputPer1k;
 
-export const createNovaTagger = (client = new BedrockRuntimeClient({ region: "us-east-1", maxAttempts: 8 })) => {
+/** Works for any Bedrock model that supports Converse tool use; Nova Micro by default. */
+export const createNovaTagger = (
+  client = new BedrockRuntimeClient({ region: "us-east-1", maxAttempts: 8 }),
+  modelId = NOVA_MICRO_MODEL_ID,
+) => {
   return async (text: string, maxAttempts = 3): Promise<NovaResult> => {
     let lastError: unknown;
     let inputTokens = 0;
     let outputTokens = 0;
     const started = performance.now();
     for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
-      const response = await client.send(new ConverseCommand(buildRequest(text)));
+      const response = await client.send(new ConverseCommand(buildRequest(text, modelId)));
       inputTokens += response.usage?.inputTokens ?? 0;
       outputTokens += response.usage?.outputTokens ?? 0;
       const toolUse = response.output?.message?.content?.find((block) => block.toolUse)?.toolUse;
