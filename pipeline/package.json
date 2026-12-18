@@ -9,11 +9,13 @@
     "test": "vitest run",
     "baseline": "tsx src/cli/baseline.ts",
     "decider": "tsx src/cli/decider.ts",
-    "tune": "tsx src/cli/tune.ts"
+    "tune": "tsx src/cli/tune.ts",
+    "iam-check": "tsx src/cli/iam-check.ts"
   },
   "license": "MIT",
   "dependencies": {
     "@aws-sdk/client-bedrock-runtime": "^3.1189.0",
+    "@aws-sdk/client-sts": "^3.1193.0",
     "csv-parse": "^7.0.3"
   },
   "devDependencies": {

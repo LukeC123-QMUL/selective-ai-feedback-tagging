@@ -1,0 +1,5 @@
+Running as arn:aws:sts::<account>:assumed-role/feedback-tagging-nova-invoker/iam-least-privilege-check
+
+ALLOWED  us.amazon.nova-micro-v1:0  -> {"topic":"site_reliability","type":"bug"}
+DENIED   us.amazon.nova-pro-v1:0  -> AccessDeniedException: User: arn:aws:sts::<account>:assumed-role/feedback-tagging-nova-invoker/iam-least-privilege-check is not authorized to perform: bedrock:InvokeModel on resource: arn:aws:bedrock:us-east-1:<account>:inference-profile/us.amazon.nova-pro-v1:0 because no identity-based policy allows the bedrock:InvokeModel action
+DENIED   us.anthropic.claude-sonnet-5-5  -> AccessDeniedException: User: arn:aws:sts::<account>:assumed-role/feedback-tagging-nova-invoker/iam-least-privilege-check is not authorized to perform: bedrock:InvokeModel on resource: arn:aws:bedrock:us-east-1:<account>:inference-profile/us.anthropic.claude-sonnet-5-5 because no identity-based policy allows the bedrock:InvokeModel action
