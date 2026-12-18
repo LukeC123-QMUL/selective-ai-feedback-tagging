@@ -47,4 +47,15 @@ Hybrid minus Nova Micro (paired): 9.5%, 95% interval 6.4% to 12.6%. Criterion (l
 | Nova Micro cost per 8,000 comments in the hybrid (fallbacks only) | $0.076 |
 | Median latency | Nova Micro 599 ms; Decider 9210 ms on local CPU |
 
+## Second experiment: GPT 6.2 Sol as the fallback
+
+| System | Both correct |
+|---|---|
+| GPT 6.2 Sol only | 342/400 (85.5%) |
+| Hybrid with GPT fallback | 349/400 (87.3%) |
+
+On the 101 comments the gate rejected: Decider 75, Nova Micro 68, GPT 73 correct.
+Hybrid with GPT minus Decider alone: -0.5%, 95% interval -3.3% to 2.3%.
+GPT cost per 8,000 comments: $11.81 alone, $2.98 as the hybrid fallback.
+
 Decider hosting cost is measured separately.

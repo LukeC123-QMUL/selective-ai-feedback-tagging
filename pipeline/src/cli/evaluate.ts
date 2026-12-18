@@ -40,15 +40,21 @@ const threshold = { topic: tuning.chosen.topic as number, type: tuning.chosen.ty
 const comments = loadComments("test");
 const decider = readJsonl<DeciderRow>("decider-test.jsonl");
 const nova = readJsonl<NovaRow>("nova-test.jsonl");
-if (comments.some((c) => !decider.has(c.id) || !nova.has(c.id))) throw new Error("Missing results for some test comments");
+// Second experiment, prompted by the first result: GPT 6.2 Sol as a frontier fallback.
+const gpt = readJsonl<NovaRow>("gpt-test.jsonl");
+// Standard tier, US East (N. Virginia), USD per 1M tokens. Source: https://aws.amazon.com/bedrock/pricing/ (checked 18 December 2026).
+const GPT_PRICE_PER_1M = { input: 2.0, output: 10.0 };
+if (comments.some((c) => !decider.has(c.id) || !nova.has(c.id) || !gpt.has(c.id))) throw new Error("Missing results for some test comments");
 
 const rows = comments.map((c) => {
   const d = decider.get(c.id)!;
   const v = nova.get(c.id)!;
+  const g = gpt.get(c.id)!;
   const accepted = d.topic.confidence >= threshold.topic && d.type.confidence >= threshold.type;
   const deciderRight = d.topic.value === c.expected.topic && d.type.value === c.expected.type;
   const novaRight = v.predicted.topic === c.expected.topic && v.predicted.type === c.expected.type;
-  return { id: c.id, expected: c.expected, style: c.style, accepted, deciderRight, novaRight, hybridRight: accepted ? deciderRight : novaRight, d, v };
+  const gptRight = g.predicted.topic === c.expected.topic && g.predicted.type === c.expected.type;
+  return { id: c.id, expected: c.expected, style: c.style, accepted, deciderRight, novaRight, hybridRight: accepted ? deciderRight : novaRight, gptRight, hybridGptRight: accepted ? deciderRight : gptRight, d, v, g };
 });
 const n = rows.length;
 
@@ -126,6 +132,20 @@ const evaluation = {
     errors: accepted.filter((r) => !r.deciderRight).map((r) => ({ id: r.id, expected: r.expected, got: { topic: r.d.topic.value, type: r.d.type.value }, style: r.style })),
   },
   hybridMinusNova: { ...diff, criterion: "lower bound above -2 percentage points", passes: diff.low > -0.02 },
+  frontierFallback: {
+    model: "us.openai.gpt-6.2-sol",
+    note: "Second experiment prompted by the first result; thresholds unchanged",
+    gptOnly: prop(rows, (r) => r.gptRight),
+    hybridWithGpt: prop(rows, (r) => r.hybridGptRight),
+    onRejected: {
+      comments: rows.length - accepted.length,
+      decider: rows.filter((r) => !r.accepted && r.deciderRight).length,
+      nova: rows.filter((r) => !r.accepted && r.novaRight).length,
+      gpt: rows.filter((r) => !r.accepted && r.gptRight).length,
+    },
+    hybridWithGptMinusDecider: pairedDifference(rows.map((r) => r.hybridGptRight), rows.map((r) => r.deciderRight)),
+    gptCostPer8000Comments: (rows.reduce((s, r) => s + r.g.input_tokens * GPT_PRICE_PER_1M.input + r.g.output_tokens * GPT_PRICE_PER_1M.output, 0) / 1e6 / n) * 8000,
+  },
   reweightedToRealMix: {
     method: "type shares (2% bug, 25% request, 73% other), then topic shares within non-bugs, from 200 real comments",
     novaOnly: weighted(rows, (r) => r.novaRight),
@@ -153,13 +173,15 @@ const pctFmt = (x: number | null) => (x === null ? "-" : `${(100 * x).toFixed(1)
 
 const systems = [
   { system: "Nova Micro only", ...evaluation.bothCorrect.novaOnly },
+  { system: "GPT 6.2 Sol only", ...evaluation.frontierFallback.gptOnly },
+  { system: "Hybrid (GPT)", ...evaluation.frontierFallback.hybridWithGpt },
   { system: "Decider only", ...evaluation.bothCorrect.deciderOnly },
-  { system: "Hybrid (gated)", ...evaluation.bothCorrect.hybrid },
+  { system: "Hybrid (Nova)", ...evaluation.bothCorrect.hybrid },
 ];
 await render("accuracy-by-system", {
   $schema: "https://vega.github.io/schema/vega-lite/v5.json",
   title: "Both tags correct on 400 test comments (95% interval)",
-  width: 360, height: 220,
+  width: 520, height: 220,
   data: { values: systems },
   layer: [
     { mark: { type: "bar", color: "#4c78a8" }, encoding: { x: { field: "system", type: "nominal", sort: null, title: null, axis: { labelAngle: 0 } }, y: { field: "value", type: "quantitative", title: "Accuracy", axis: { format: "%" }, scale: { domain: [0, 1] } } } },
@@ -252,6 +274,17 @@ Hybrid minus Nova Micro (paired): ${pctFmt(e.hybridMinusNova.difference)}, 95% i
 | Nova Micro cost per 8,000 comments | $${e.cost.novaCostPer8000Comments.toFixed(3)} |
 | Nova Micro cost per 8,000 comments in the hybrid (fallbacks only) | $${e.cost.hybridNovaCostPer8000Comments.toFixed(3)} |
 | Median latency | Nova Micro ${e.latencyMs.novaMedian} ms; Decider ${e.latencyMs.deciderMedianLocalCpu} ms on local CPU |
+
+## Second experiment: GPT 6.2 Sol as the fallback
+
+| System | Both correct |
+|---|---|
+| GPT 6.2 Sol only | ${e.frontierFallback.gptOnly.k}/${n} (${pctFmt(e.frontierFallback.gptOnly.value)}) |
+| Hybrid with GPT fallback | ${e.frontierFallback.hybridWithGpt.k}/${n} (${pctFmt(e.frontierFallback.hybridWithGpt.value)}) |
+
+On the ${e.frontierFallback.onRejected.comments} comments the gate rejected: Decider ${e.frontierFallback.onRejected.decider}, Nova Micro ${e.frontierFallback.onRejected.nova}, GPT ${e.frontierFallback.onRejected.gpt} correct.
+Hybrid with GPT minus Decider alone: ${pctFmt(e.frontierFallback.hybridWithGptMinusDecider.difference)}, 95% interval ${ci(e.frontierFallback.hybridWithGptMinusDecider)}.
+GPT cost per 8,000 comments: $${e.frontierFallback.gptCostPer8000Comments.toFixed(2)} alone, $${(e.frontierFallback.gptCostPer8000Comments * (1 - e.coverage.overall.value!)).toFixed(2)} as the hybrid fallback.
 
 Decider hosting cost is measured separately.
 `;
