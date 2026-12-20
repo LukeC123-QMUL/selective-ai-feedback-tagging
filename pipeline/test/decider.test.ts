@@ -29,3 +29,13 @@ describe("parseResponse", () => {
     expect(() => parseResponse(body, 0)).toThrow(/Unexpected Decider response/);
   });
 });
+
+describe("injection check", () => {
+  it("is only asked when requested, and is read from a noul answer", () => {
+    expect("injection" in buildRequest("hi").questions).toBe(false);
+    expect(buildRequest("hi", { injectionCheck: true }).questions).toHaveProperty("injection.type", "noul");
+    const choice = (c: string) => ({ type: "choice", choice: c, probabilities: { [c]: 1 }, confidence: 1 });
+    const r = parseResponse({ answers: { topic: choice("discovery"), type: choice("bug"), injection: { type: "noul", noul: 0.91 } } }, 1);
+    expect(r.injection).toBe(0.91);
+  });
+});
