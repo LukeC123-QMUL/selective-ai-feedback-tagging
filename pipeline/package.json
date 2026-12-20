@@ -12,7 +12,8 @@
     "tune": "tsx src/cli/tune.ts",
     "iam-check": "tsx src/cli/iam-check.ts",
     "evaluate": "tsx src/cli/evaluate.ts",
-    "sagemaker": "tsx src/cli/sagemaker.ts"
+    "sagemaker": "tsx src/cli/sagemaker.ts",
+    "injection": "tsx src/cli/injection.ts"
   },
   "license": "MIT",
   "dependencies": {

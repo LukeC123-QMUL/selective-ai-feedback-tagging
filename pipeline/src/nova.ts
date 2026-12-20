@@ -29,7 +29,7 @@ ${describe(COMMENT_TYPES)}
 
 Record your answer with the tag_comment tool.`;
 
-const TAG_TOOL: Tool = {
+export const TAG_TOOL: Tool = {
   toolSpec: {
     name: "tag_comment",
     description: "Record the topic and comment type for the customer comment.",
